@@ -1,6 +1,6 @@
 # Roadmap
 
-Plan for building the credit risk project, from data audit through to a final model comparison. Each phase gets its own notebook (`01_data_audit.ipynb`, `02_eda.ipynb`, ...), committed when the phase is finished.
+Plan for building the credit risk project, from data audit through to a final model comparison. All work lives in a single notebook, `credit_risk_modeling.ipynb`, with one section per phase.
 
 ## Initial data findings
 
