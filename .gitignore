@@ -1,0 +1,16 @@
+# Raw archive & reference material (never commit)
+credit_risk_dataset.zip
+Credit_Risk_Reference.ipynb
+
+# Working notebook (not committed for now)
+CreditRisk.ipynb
+
+# Python / env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model artifacts
+*.pkl
+*.joblib
