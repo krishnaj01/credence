@@ -52,7 +52,9 @@ Written as custom scikit-learn transformers, so everything runs inside the pipel
 
 ### 6. Uniform evaluation
 - One shared evaluation function: the same CV folds and metrics for every model.
-- Metrics: ROC-AUC, PR-AUC, Brier score, KS statistic, plus precision / recall / F1 at the chosen threshold.
+- **Ranking metrics (threshold-free), used to compare and select models:** ROC-AUC, PR-AUC, KS statistic.
+- **Probability-quality metrics:** log loss (cross-entropy) and Brier score. In credit, the predicted probability of default is used directly (pricing, expected loss = PD × LGD × EAD), so probabilities must be accurate, not just correctly ordered.
+- **Decision metrics (at the chosen threshold):** precision, recall, F1 / F-beta, confusion matrix. Missing a defaulter usually costs more than rejecting a good applicant, so recall on defaults gets extra weight.
 - A single results table comparing all models.
 
 ### 7. Tuning, threshold and calibration
