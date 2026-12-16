@@ -24,14 +24,16 @@ From a first pass over `credit_risk_dataset.csv` (32,581 rows):
 - Record row counts before and after each step.
 
 ### 2. Targeted EDA
+- **Split off the stratified test set first**, so analyses that use the target (binned default rates, WoE/IV) never see test rows.
 - Default rate by binned feature, for every feature.
 - Correlation matrix and VIF (multicollinearity matters for logistic regression).
 - Weight of Evidence (WoE) and Information Value (IV), the standard credit-scoring measures of how predictive each feature is.
 - **PCA (exploratory):** 2-D projection of the scaled numeric features, coloured by target, plus explained variance by component.
 
-### 3. Split strategy
-- Stratified hold-out test set, set aside and not used until phase 9.
+### 3. Cross-validation strategy
+- The stratified hold-out test set (created at the start of phase 2) stays untouched until phase 9.
 - Stratified 5-fold cross-validation on the training data for all model selection.
+- Two feature sets compared throughout: **full**, and **applicant-only** (without the lender-assigned `loan_grade` and `loan_int_rate`).
 
 ### 4. Feature engineering
 Written as custom scikit-learn transformers, so everything runs inside the pipeline:
