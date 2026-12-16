@@ -25,4 +25,4 @@ The aim is a clean, end-to-end classical ML workflow: data auditing, feature eng
 
 ## Status
 
-Work in progress. This README will grow as the project progresses.
+Work in progress. This README will grow as the project progresses. See [ROADMAP.md](ROADMAP.md) for the plan.

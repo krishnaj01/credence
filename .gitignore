@@ -1,9 +1,5 @@
-# Raw archive & reference material (never commit)
+# Raw archive (never commit)
 credit_risk_dataset.zip
-Credit_Risk_Reference.ipynb
-
-# Working notebook (not committed for now)
-CreditRisk.ipynb
 
 # Python / env
 .venv/
