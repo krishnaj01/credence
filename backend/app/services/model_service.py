@@ -10,7 +10,7 @@ import cloudpickle
 import numpy as np
 import pandas as pd
 
-from app.schemas.prediction import Applicant, Contribution, Prediction, Sensitivity, SensitivityPoint
+from app.schemas.prediction import Applicant, Contribution, Prediction, RangeWarning, Sensitivity, SensitivityPoint
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +32,18 @@ FEATURE_LABELS = {
 }
 
 
+# Raw inputs (and the derived ratio) checked against the training range
+RANGE_LABELS = {
+    "person_age": "Age",
+    "person_income": "Income",
+    "person_emp_length": "Employment length",
+    "loan_amnt": "Loan amount",
+    "loan_int_rate": "Interest rate",
+    "cb_person_cred_hist_length": "Credit history length",
+    "loan_to_income": "Loan-to-income ratio",
+}
+
+
 def risk_band(probability: float, threshold: float) -> str:
     if probability < threshold / 2:
         return "low"
@@ -43,7 +55,7 @@ def risk_band(probability: float, threshold: float) -> str:
 
 
 class ModelService:
-    def __init__(self, model_path: Path, model_card_path: Path):
+    def __init__(self, model_path: Path, model_card_path: Path, training_bounds: dict[str, dict] | None = None):
         import shap  # imported lazily: slow to import and only needed once the model loads
 
         with open(model_path, "rb") as f:
@@ -58,6 +70,8 @@ class ModelService:
         self.categories = {col: list(cats) for col, cats in zip(encoder.feature_names_in_, encoder.categories_)}
         self.grade_order = ["A", "B", "C", "D", "E", "F", "G"]
         self.explainer = shap.TreeExplainer(self.booster)
+        # {feature: {"min": .., "max": ..}} from the exported schema; empty means no range check
+        self.training_bounds = {k: v for k, v in (training_bounds or {}).items() if k in RANGE_LABELS}
         logger.info("Loaded %s (threshold %.2f) from %s", self.model_name, self.threshold, model_path)
 
     # ------------------------------------------------------------------ helpers
@@ -90,6 +104,16 @@ class ModelService:
         }
         return raw.get(feature, str(transformed.get(feature)))
 
+    def out_of_range(self, applicant: Applicant) -> list[RangeWarning]:
+        values = applicant.model_dump() | {"loan_to_income": applicant.loan_amnt / applicant.person_income}
+        warnings = []
+        for feature, bounds in self.training_bounds.items():
+            value = values.get(feature)
+            if value is not None and not bounds["min"] <= value <= bounds["max"]:
+                warnings.append(RangeWarning(feature=feature, label=RANGE_LABELS[feature], value=float(value),
+                                             min=bounds["min"], max=bounds["max"]))
+        return warnings
+
     # ------------------------------------------------------------------ public API
     def predict(self, applicant: Applicant) -> Prediction:
         frame = self.to_frame(applicant)
@@ -112,7 +136,8 @@ class ModelService:
             base_value=base_value, log_odds=base_value + float(shap_row.sum()),
             loan_to_income=applicant.loan_amnt / applicant.person_income,
             contributions=contributions, reasons=reasons,
-            age_in_reasons=any(r.feature == "person_age" for r in reasons))
+            age_in_reasons=any(r.feature == "person_age" for r in reasons),
+            out_of_range=self.out_of_range(applicant))
 
     def sensitivity(self, applicant: Applicant, feature: str, grid: np.ndarray) -> Sensitivity:
         frame = pd.concat([self.to_frame(applicant)] * len(grid), ignore_index=True)

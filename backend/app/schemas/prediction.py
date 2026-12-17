@@ -44,6 +44,16 @@ class Contribution(BaseModel):
     shap: float
 
 
+class RangeWarning(BaseModel):
+    """An input outside the range seen in training: the model cannot extrapolate, so the score is unreliable."""
+
+    feature: str
+    label: str
+    value: float
+    min: float
+    max: float
+
+
 class Prediction(BaseModel):
     model: str
     probability: float
@@ -56,6 +66,7 @@ class Prediction(BaseModel):
     contributions: list[Contribution]
     reasons: list[Contribution]
     age_in_reasons: bool
+    out_of_range: list[RangeWarning] = []
 
 
 SensitivityFeature = Literal["loan_amnt", "person_income", "loan_int_rate", "person_age", "person_emp_length",

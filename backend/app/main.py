@@ -23,7 +23,11 @@ async def lifespan(app: FastAPI):
     app.state.results = ResultsService(settings.data_dir)
     app.state.model = None
     if settings.model_path.exists():
-        app.state.model = ModelService(settings.model_path, settings.model_card_path)
+        bounds = {}
+        if "schema" in app.state.results.available:
+            schema = app.state.results.get("schema")
+            bounds = schema["numeric"] | schema.get("derived", {})
+        app.state.model = ModelService(settings.model_path, settings.model_card_path, training_bounds=bounds)
     else:
         logger.warning("Model file not found at %s: prediction endpoints will return 503", settings.model_path)
     yield

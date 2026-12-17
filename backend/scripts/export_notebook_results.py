@@ -466,6 +466,9 @@ def build_schema(ns: dict) -> dict:
         numeric[col] = clean({"min": s.min(), "max": s.max(), "p01": s.quantile(0.01), "p99": s.quantile(0.99),
                               "median": s.median(), "integer": bool((s.dropna() % 1 == 0).all())})
     categorical = {col: sorted(train_df[col].dropna().unique().tolist()) for col in ns["CAT_COLS"]}
+    # Bounds of derived inputs, so the API can flag applications outside what the model was trained on
+    lti = train_df["loan_amnt"] / train_df["person_income"]
+    derived = {"loan_to_income": clean({"min": lti.min(), "max": lti.max()})}
 
     # Preset applicants from the test set, picked by the final model's test probability
     prob = ns["test_prob"][ns["FINAL_MODEL"]]
@@ -474,7 +477,8 @@ def build_schema(ns: dict) -> dict:
         i = int(np.argmin(np.abs(prob - target)))
         row = test_df.iloc[i]
         presets.append({"label": label, "inputs": clean(row[ns["FULL_COLS"]].drop("loan_percent_income").to_dict())})
-    return {"numeric": numeric, "categorical": categorical, "grade_order": ns["GRADE_ORDER"], "presets": presets}
+    return {"numeric": numeric, "derived": derived, "categorical": categorical, "grade_order": ns["GRADE_ORDER"],
+            "presets": presets}
 
 
 BUILDERS = {
