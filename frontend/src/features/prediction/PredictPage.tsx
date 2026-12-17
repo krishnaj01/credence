@@ -13,7 +13,7 @@ import { usePrediction, useSensitivity } from '@/hooks/useApi'
 import { cn } from '@/lib/cn'
 import { fmt } from '@/lib/format'
 import { usePredictionStore } from '@/stores/predictionStore'
-import type { Prediction, Schema, SensitivityFeature } from '@/types/results'
+import type { Prediction, RangeWarning, Schema, SensitivityFeature } from '@/types/results'
 import { ApplicantForm } from './components/ApplicantForm'
 import { RiskGauge } from './components/RiskGauge'
 import { SensitivityChart } from './components/SensitivityChart'
@@ -33,6 +33,14 @@ const BAND: Record<Prediction['risk_band'], { tone: Tone; label: string }> = {
   moderate: { tone: 'neutral', label: 'Moderate risk' },
   elevated: { tone: 'warn', label: 'Elevated risk' },
   high: { tone: 'bad', label: 'High risk' },
+}
+
+/** Values in a range warning, formatted like the form field they belong to. */
+function formatBound(feature: RangeWarning['feature'], v: number) {
+  if (feature === 'person_income' || feature === 'loan_amnt') return fmt.money(v)
+  if (feature === 'loan_to_income') return fmt.pct(v, 1)
+  if (feature === 'loan_int_rate') return `${v.toFixed(2)}%`
+  return `${v} years`
 }
 
 export default function PredictPage() {
@@ -134,6 +142,21 @@ function Predictor({ schema, ageAucCost }: { schema: Schema; ageAucCost: number 
             )}
           </CardBody>
         </Card>
+
+        {p && p.out_of_range.length > 0 && (
+          <Callout kind="warn" title="Outside the training data: treat this score as unreliable">
+            <ul className="space-y-1">
+              {p.out_of_range.map((w) => (
+                <li key={w.feature}>
+                  <strong>
+                    {w.label} {formatBound(w.feature, w.value)}
+                  </strong>
+                  : training range {formatBound(w.feature, w.min)} – {formatBound(w.feature, w.max)}
+                </li>
+              ))}
+            </ul>
+          </Callout>
+        )}
 
         {p?.age_in_reasons && (
           <Callout kind="warn" title="Age is one of the top reasons for this score">

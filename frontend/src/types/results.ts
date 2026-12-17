@@ -283,6 +283,15 @@ export interface Contribution {
   shap: number
 }
 
+/** An input outside the range seen in training: the model cannot extrapolate, so the score is unreliable. */
+export interface RangeWarning {
+  feature: string
+  label: string
+  value: number
+  min: number
+  max: number
+}
+
 export interface Prediction {
   model: string
   probability: number
@@ -295,6 +304,7 @@ export interface Prediction {
   contributions: Contribution[]
   reasons: Contribution[]
   age_in_reasons: boolean
+  out_of_range: RangeWarning[]
 }
 
 export type SensitivityFeature =
