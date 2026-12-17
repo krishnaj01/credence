@@ -82,3 +82,12 @@ def test_inputs_outside_training_range_are_flagged(client):
     assert set(flagged) == {"loan_amnt", "loan_to_income"}
     assert flagged["loan_amnt"]["value"] == 110000 and flagged["loan_amnt"]["max"] < 110000
     assert flagged["loan_to_income"]["value"] > flagged["loan_to_income"]["max"]
+
+
+@needs_model
+def test_rate_unusual_for_grade_is_flagged(client):
+    # 12% is a normal rate overall, but no grade A loan in training had a rate above 9.63%
+    body = client.post("/api/predict", json=APPLICANT | {"loan_grade": "A", "loan_int_rate": 12}).json()
+    flagged = {w["feature"]: w for w in body["out_of_range"]}
+    assert set(flagged) == {"loan_int_rate_for_grade"}
+    assert flagged["loan_int_rate_for_grade"]["max"] < 12
