@@ -67,6 +67,29 @@ decline = prob >= artifact["threshold"]
 
 Only load pickle files you trust.
 
+## Web app
+
+A React + FastAPI app (**Credence**) presents the whole project: an overview, the nine phases, the data analysis, the model comparison, live predictions with SHAP explanations, and documentation. Every number and chart comes from the notebook.
+
+Requirements: Python 3.12 and Node 20.19+ (or 22.12+). Run each part in its own terminal, from the repository root.
+
+```bash
+# Backend: FastAPI on http://localhost:8000 (API docs at /api/docs)
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+cd backend
+uvicorn app.main:app --reload --port 8000
+```
+
+```bash
+# Frontend: Vite on http://localhost:5173 (proxies /api to the backend)
+cd frontend
+npm install
+npm run dev
+```
+
+After changing the notebook, refresh the app's data with `python backend/scripts/export_notebook_results.py` (add `--cache` to reuse the last run). This runs the notebook in memory without modifying it, writes the JSON bundles to `backend/app/data/`, and copies the saved model into `backend/artifacts/`. Tests: `cd backend && pytest`.
+
 ## Project structure
 
 | Path | Contents |
@@ -75,3 +98,5 @@ Only load pickle files you trust.
 | `ROADMAP.md` | The plan and the initial data findings |
 | `models/model_card.json` | Final metrics, threshold, assumptions and versions |
 | `requirements.txt` | Pinned dependencies |
+| `backend/` | FastAPI app, exported results (`app/data/`), served model (`artifacts/`), export script, tests |
+| `frontend/` | React + TypeScript + Tailwind web app |
