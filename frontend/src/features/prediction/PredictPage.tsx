@@ -39,7 +39,7 @@ const BAND: Record<Prediction['risk_band'], { tone: Tone; label: string }> = {
 function formatBound(feature: RangeWarning['feature'], v: number) {
   if (feature === 'person_income' || feature === 'loan_amnt') return fmt.money(v)
   if (feature === 'loan_to_income') return fmt.pct(v, 1)
-  if (feature === 'loan_int_rate') return `${v.toFixed(2)}%`
+  if (feature.startsWith('loan_int_rate')) return `${v.toFixed(2)}%`
   return `${v} years`
 }
 
@@ -175,7 +175,7 @@ function Predictor({ schema, ageAucCost }: { schema: Schema; ageAucCost: number 
         <Card>
           <CardHeader
             title="Why this score"
-            description="Every feature's push in log-odds, from the average applicant to this one. Red raises the risk of default, blue lowers it."
+            description="Every feature's push in log-odds, from the average applicant to this one. Red raises the risk of default, teal lowers it."
           />
           <CardBody>{p ? <ShapWaterfall baseValue={p.base_value} items={p.contributions} /> : <Skeleton className="h-80" />}</CardBody>
         </Card>

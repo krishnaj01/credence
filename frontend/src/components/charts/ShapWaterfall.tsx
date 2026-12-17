@@ -19,7 +19,7 @@ const sigmoid = (x: number) => 1 / (1 + Math.exp(-x))
 
 /**
  * Horizontal SHAP waterfall in log-odds: each bar starts where the previous one ended, from the
- * model's base value to the applicant's score. Red pushes towards default, blue away from it.
+ * model's base value to the applicant's score. Red pushes towards default, teal away from it.
  */
 export function ShapWaterfall({ items, baseValue, maxRows = 10, height }: ShapWaterfallProps) {
   const sorted = [...items].sort((a, b) => Math.abs(b.shap) - Math.abs(a.shap))

@@ -23,7 +23,7 @@ export function tooltipTitle(title: string) {
   return `<div style="font-weight:600;margin-bottom:4px">${title}</div>`
 }
 
-/** Bar fill for a signed value on the diverging pair (risk up = red pole, risk down = blue pole). */
+/** Bar fill for a signed value on the diverging pair (risk up = red pole, risk down = teal pole). */
 export const signColor = (t: ChartTokens, value: number) => (value >= 0 ? t.divergingPos : t.divergingNeg)
 
 /** Pick evenly spaced steps from the sequential ramp for an ordinal set of n items. */

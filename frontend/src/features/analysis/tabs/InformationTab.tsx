@@ -59,7 +59,7 @@ export function InformationTab({ analysis }: { analysis: Analysis }) {
       <Card>
         <CardHeader
           title="Weight of Evidence by bin"
-          description="Red bins hold more defaulters than average, blue bins more good borrowers."
+          description="Red bins hold more defaulters than average, teal bins more good borrowers."
           action={
             <Segmented
               ariaLabel="WoE feature"

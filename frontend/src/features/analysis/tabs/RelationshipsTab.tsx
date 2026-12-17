@@ -16,7 +16,7 @@ export function RelationshipsTab({ analysis }: { analysis: Analysis }) {
     <div className="space-y-6">
       <div className="grid gap-6 xl:grid-cols-5">
         <Card className="xl:col-span-3">
-          <CardHeader title="Spearman correlation" description="Rank correlation between numeric features. Blue is negative, red positive, grey none." />
+          <CardHeader title="Spearman correlation" description="Rank correlation between numeric features. Teal is negative, red positive, grey none." />
           <CardBody>
             <EChart
               height={400}
