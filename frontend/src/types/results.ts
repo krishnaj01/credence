@@ -256,8 +256,21 @@ export interface NumericSpec {
   integer: boolean
 }
 
+/** Interest-rate band and outcome per lender grade (training data). */
+export interface GradeProfile {
+  rate_min: number
+  rate_q1: number
+  rate_median: number
+  rate_q3: number
+  rate_max: number
+  default_rate: number
+  applicants: number
+}
+
 export interface Schema {
   numeric: Record<string, NumericSpec>
+  derived: Record<string, { min: number; max: number }>
+  grade_profile: Record<string, GradeProfile>
   categorical: Record<string, string[]>
   grade_order: string[]
   presets: { label: string; inputs: ApplicantInput }[]

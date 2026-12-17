@@ -3,7 +3,7 @@ import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { Segmented } from '@/components/ui/Tabs'
-import { titleCase } from '@/lib/format'
+import { fmt, titleCase } from '@/lib/format'
 import { DEFAULT_APPLICANT, usePredictionStore } from '@/stores/predictionStore'
 import type { ApplicantInput, Schema } from '@/types/results'
 import type { FieldErrors } from '../validation'
@@ -24,6 +24,24 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       <legend className="mb-4 text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">{title}</legend>
       {children}
     </fieldset>
+  )
+}
+
+/** What the selected grade means, with its training-data rate band and default rate. */
+function GradeNote({ grade, schema }: { grade: string; schema: Schema }) {
+  const g = schema.grade_profile[grade]
+  if (!g) return null
+  return (
+    <div className="space-y-1 rounded-sm border border-border bg-surface-2/50 px-3 py-2 text-[11px] leading-relaxed text-muted">
+      <p>
+        The lender&apos;s own risk rating, from <strong className="text-text">A</strong> (lowest risk, cheapest rate) to{' '}
+        <strong className="text-text">G</strong> (highest risk).
+      </p>
+      <p className="tabular">
+        Grade {grade}: rate typically {g.rate_q1.toFixed(1)}–{g.rate_q3.toFixed(1)}% (median {g.rate_median.toFixed(1)}%) ·{' '}
+        <strong className="text-text">{fmt.pct(g.default_rate, 0)}</strong> defaulted · {fmt.int(g.applicants)} loans
+      </p>
+    </div>
   )
 }
 
@@ -179,9 +197,15 @@ export function ApplicantForm({ schema, errors }: { schema: Schema; errors: Fiel
               ariaLabel="Loan grade"
               className="w-full"
               value={applicant.loan_grade}
-              onChange={(v) => setField('loan_grade', v)}
+              onChange={(g) => {
+                setField('loan_grade', g)
+                // The rate is set almost entirely by the grade: start from the grade's typical (median) rate
+                const median = schema.grade_profile[g]?.rate_median
+                if (applicant.loan_int_rate != null && median != null) setField('loan_int_rate', median)
+              }}
               items={schema.grade_order.map((g) => ({ value: g, label: g }))}
             />
+            <GradeNote grade={applicant.loan_grade} schema={schema} />
           </div>
           <NumberField
             label="Interest rate"
@@ -194,7 +218,7 @@ export function ApplicantForm({ schema, errors }: { schema: Schema; errors: Fiel
             step={0.01}
             suffix="%"
             allowUnknown
-            hint="Set by the lender, closely tied to the grade."
+            hint="Set by the lender from the grade. Changing the grade fills in its median rate."
           />
         </Section>
       </CardBody>
