@@ -1,9 +1,10 @@
-import { X } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
 import { useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { navigation, site } from '@/config/site'
 import { cn } from '@/lib/cn'
 import { useUiStore } from '@/stores/uiStore'
+import { GithubMark } from './GithubMark'
 import { Logo } from './Logo'
 
 export function Sidebar() {
@@ -83,6 +84,17 @@ export function Sidebar() {
           <p className="mt-1 text-caption leading-relaxed text-muted">
             Every number and chart is exported from <code className="text-accent">{site.repoNotebook}</code>.
           </p>
+          <a
+            href={site.repo.url}
+            target="_blank"
+            rel="noreferrer"
+            className="group mt-3 flex items-center gap-2 rounded-sm border border-border px-3 py-2 text-caption font-semibold text-muted transition-colors hover:border-accent hover:text-text"
+          >
+            <GithubMark className="size-4 shrink-0" aria-hidden />
+            <span className="min-w-0 flex-1 truncate">{site.repo.label}</span>
+            <ArrowUpRight className="size-3.5 shrink-0 text-faint transition-colors group-hover:text-accent" aria-hidden />
+            <span className="sr-only">(source code on GitHub, opens in a new tab)</span>
+          </a>
         </div>
       </aside>
     </>

@@ -5,6 +5,7 @@ export const site = {
   tagline: 'Credit risk, explained',
   description: 'An end-to-end classical ML project that predicts loan default, from data audit to explained predictions.',
   repoNotebook: 'credit_risk_modeling.ipynb',
+  repo: { label: 'krishnaj01/credence', url: 'https://github.com/krishnaj01/credence' },
   dataset: {
     name: 'Credit Risk Dataset',
     source: 'Kaggle',
