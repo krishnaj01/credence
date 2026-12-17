@@ -66,3 +66,19 @@ def test_sensitivity_crosses_the_loan_to_income_cliff(client):
     assert len(body["points"]) >= 20
     # Phase 8.5 what-if: well below 0.30 loan-to-income the risk is far lower than at the current amount
     assert min(p for v, p in probs.items() if v < 18000) < probs[20000]
+
+
+@needs_model
+def test_typical_applicant_is_within_training_range(client):
+    assert client.post("/api/predict", json=APPLICANT).json()["out_of_range"] == []
+
+
+@needs_model
+def test_inputs_outside_training_range_are_flagged(client):
+    # A $110,000 loan on $21,700 income: both the amount and the ratio exceed anything seen in training
+    applicant = APPLICANT | {"person_age": 23, "person_income": 21700, "loan_amnt": 110000,
+                             "person_emp_length": 2, "cb_person_cred_hist_length": 2}
+    flagged = {w["feature"]: w for w in client.post("/api/predict", json=applicant).json()["out_of_range"]}
+    assert set(flagged) == {"loan_amnt", "loan_to_income"}
+    assert flagged["loan_amnt"]["value"] == 110000 and flagged["loan_amnt"]["max"] < 110000
+    assert flagged["loan_to_income"]["value"] > flagged["loan_to_income"]["max"]
