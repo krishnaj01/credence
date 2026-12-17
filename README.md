@@ -32,6 +32,46 @@ uv pip install --python .venv/bin/python -r requirements.txt
 
 Then open `credit_risk_modeling.ipynb` and select the `.venv` kernel.
 
-## Status
+## Results
 
-Work in progress. This README will grow as the project progresses. See [ROADMAP.md](ROADMAP.md) for the plan.
+All model choices were made with 5-fold cross-validation on the training set (80%). The held-out test set (20%, 6,482 applicants) was scored once at the end.
+
+| Model | Test ROC-AUC | PR-AUC | Brier | Recall @ threshold | Declined | Cost / applicant* |
+|---|---|---|---|---|---|---|
+| **XGBoost (tuned)**, threshold 0.17 | **0.952** (95% CI 0.945–0.958) | 0.910 | 0.051 | 85% | 27% | 0.24 |
+| Logistic regression + affordability features, threshold 0.21 | 0.902 | 0.808 | 0.085 | 78% | 28% | 0.34 |
+
+\* In units of one wrongly declined good applicant, assuming a missed default costs about 5× as much (60% loss given default vs about 11% interest).
+
+Key findings:
+- **Affordability drives risk:** loan-to-income and income matter most, followed by the lender's grade and interest rate, home ownership and loan intent.
+- **The renter cliff:** renters borrowing more than 30% of their income default 94–100% of the time. XGBoost learns this on its own; the logistic regression needs a hand-made feature for it.
+- **Boosting wins clearly:** on the test set XGBoost catches 103 more defaulters *and* wrongly declines 161 fewer good applicants than the benchmark.
+- **Tuning and calibration changed little:** the default boosting settings were already near the top of the search, and the probabilities are well calibrated without help (test ECE 0.005).
+- **The remaining misses look like safe applicants on every input.** Catching them would need new data (e.g. repayment history), not a different algorithm.
+
+Limitations: the model uses the lender-assigned grade and interest rate, as well as applicant age. Age adds almost no accuracy but is a top-3 decline reason for about 8% of declines, so a real deployment should drop it. The threshold depends on the assumed costs.
+
+## Using the saved model
+
+Running the notebook end to end writes `models/credit_risk_xgb.pkl` (the fitted pipeline plus its threshold) and `models/model_card.json` (metrics, assumptions and library versions).
+
+```python
+import cloudpickle, pandas as pd
+
+artifact = cloudpickle.load(open("models/credit_risk_xgb.pkl", "rb"))
+applicants = pd.read_csv("credit_risk_dataset.csv").drop(columns="loan_status").head()
+prob = artifact["pipeline"].predict_proba(applicants[artifact["features"]])[:, 1]
+decline = prob >= artifact["threshold"]
+```
+
+Only load pickle files you trust.
+
+## Project structure
+
+| Path | Contents |
+|---|---|
+| `credit_risk_modeling.ipynb` | The full workflow, one section per phase |
+| `ROADMAP.md` | The plan and the initial data findings |
+| `models/model_card.json` | Final metrics, threshold, assumptions and versions |
+| `requirements.txt` | Pinned dependencies |
