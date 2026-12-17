@@ -5,6 +5,11 @@ export const site = {
   tagline: 'Credit risk, explained',
   description: 'An end-to-end classical ML project that predicts loan default, from data audit to explained predictions.',
   repoNotebook: 'credit_risk_modeling.ipynb',
+  dataset: {
+    name: 'Credit Risk Dataset',
+    source: 'Kaggle',
+    url: 'https://www.kaggle.com/datasets/laotse/credit-risk-dataset/',
+  },
 }
 
 export interface NavItem {

@@ -103,7 +103,11 @@ function Docs({ overview }: { overview: Overview }) {
             <p>
               {site.name} is a full-stack showcase of a classical machine-learning credit-risk project. It predicts whether a
               personal-loan applicant will <strong>default</strong> (<code>loan_status = 1</code>) from eleven application fields, using
-              the public <code>{card.training_data.file}</code> ({fmt.int(overview.dataset.rows)} loans,{' '}
+              the{' '}
+              <a className="text-accent hover:underline" href={site.dataset.url} target="_blank" rel="noreferrer">
+                {site.dataset.name}
+              </a>{' '}
+              from {site.dataset.source} (<code>{card.training_data.file}</code>, {fmt.int(overview.dataset.rows)} loans,{' '}
               {fmt.pct(overview.dataset.default_rate)} defaults).
             </p>
             <p>
@@ -344,7 +348,7 @@ python backend/scripts/export_notebook_results.py --cache   # reuse the cached r
 
           <Section id="limitations" title="Limitations">
             <Callout kind="warn" title="A showcase, not a lending system">
-              The model is trained on a public dataset of unknown origin and has not been validated for real credit decisions.
+              The model is trained on a public {site.dataset.source} dataset for learning and demonstration, and has not been validated for real credit decisions.
             </Callout>
             <ul className="list-disc space-y-2 pl-5">
               {card.caveats.map((c) => (

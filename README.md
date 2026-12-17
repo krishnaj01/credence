@@ -6,7 +6,7 @@ The aim is a clean, end-to-end classical ML workflow: data auditing, feature eng
 
 ## Dataset
 
-`credit_risk_dataset.csv`: 32,581 rows, 12 columns (11 features + target).
+`credit_risk_dataset.csv` from the [Credit Risk Dataset on Kaggle](https://www.kaggle.com/datasets/laotse/credit-risk-dataset/): 32,581 rows, 12 columns (11 features + target).
 
 | Column | Description |
 |---|---|
