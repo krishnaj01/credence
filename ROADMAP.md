@@ -14,7 +14,7 @@ From a first pass over `credit_risk_dataset.csv` (32,581 rows):
 | `person_age` = 144 (5 rows > 100), `person_emp_length` = 123 (2 rows > 60) | Data-entry errors: drop. |
 | `person_income` up to 6M (median 55k) | Extreme but plausible: keep, log-transform. |
 | `loan_percent_income` is a rounded amount ÷ income; 375 rows disagree by > 0.01 | Recompute the exact ratio as a feature. The top fifth by this ratio defaults at 51.6%. |
-| Default rate by grade: A 10%, B 16%, C 21%, **D 59%**, E 64%, F 71%, G 98% | Grade is ordered: encode it ordinally. Grade and interest rate are set by the lender, so they sit close to leakage; we'll note this. |
+| Default rate by grade: A 10%, B 16%, C 21%, **D 59%**, E 64%, F 71%, G 98% | Grade is ordered: encode it ordinally. Grade and interest rate are set by the lender, so they sit close to leakage; I'll note this. |
 | Target is 78% non-default / 22% default | Accuracy is misleading. Use ROC-AUC, PR-AUC, Brier score and KS, plus class weights. |
 
 ## Phases

@@ -81,7 +81,7 @@ function Timeline({ data, hash }: { data: Parameters<typeof PhaseChart>[0]['data
                   <PhaseChart phaseId={phase.id} data={data} />
                   <div className="space-y-2">
                     <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-good uppercase">
-                      <Lightbulb className="size-3.5" aria-hidden /> What we found
+                      <Lightbulb className="size-3.5" aria-hidden /> What I found
                     </p>
                     <ul className="space-y-1.5">
                       {phase.findings(data).map((f) => (

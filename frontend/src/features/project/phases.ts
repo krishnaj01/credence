@@ -22,7 +22,7 @@ export const PHASES: Phase[] = [
     number: '01',
     title: 'Data audit & cleaning',
     summary: 'Duplicates, impossible values and informative missingness, handled before anything else.',
-    why: 'Every later number depends on the rows we keep. Cleaning decisions are made once, explicitly, with domain rules (applicants are 18+, work starts at 14 at the earliest).',
+    why: 'Every later number depends on the rows I keep. Cleaning decisions are made once, explicitly, with domain rules (applicants are 18+, work starts at 14 at the earliest).',
     steps: [
       'Checked types, cardinality and the 78 / 22 class balance',
       'Tested whether missingness carries signal (chi-square)',
