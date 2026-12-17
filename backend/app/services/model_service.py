@@ -55,7 +55,8 @@ def risk_band(probability: float, threshold: float) -> str:
 
 
 class ModelService:
-    def __init__(self, model_path: Path, model_card_path: Path, training_bounds: dict[str, dict] | None = None):
+    def __init__(self, model_path: Path, model_card_path: Path, training_bounds: dict[str, dict] | None = None,
+                 grade_profile: dict[str, dict] | None = None):
         import shap  # imported lazily: slow to import and only needed once the model loads
 
         with open(model_path, "rb") as f:
@@ -72,6 +73,8 @@ class ModelService:
         self.explainer = shap.TreeExplainer(self.booster)
         # {feature: {"min": .., "max": ..}} from the exported schema; empty means no range check
         self.training_bounds = {k: v for k, v in (training_bounds or {}).items() if k in RANGE_LABELS}
+        # {grade: {"rate_min": .., "rate_max": ..}}: the interest rate is set almost entirely by the grade
+        self.grade_profile = grade_profile or {}
         logger.info("Loaded %s (threshold %.2f) from %s", self.model_name, self.threshold, model_path)
 
     # ------------------------------------------------------------------ helpers
@@ -112,6 +115,14 @@ class ModelService:
             if value is not None and not bounds["min"] <= value <= bounds["max"]:
                 warnings.append(RangeWarning(feature=feature, label=RANGE_LABELS[feature], value=float(value),
                                              min=bounds["min"], max=bounds["max"]))
+        # A rate can be normal overall yet never seen for this grade (e.g. 12% on a grade A loan)
+        profile = self.grade_profile.get(applicant.loan_grade)
+        rate_flagged = any(w.feature == "loan_int_rate" for w in warnings)
+        if profile and applicant.loan_int_rate is not None and not rate_flagged \
+                and not profile["rate_min"] <= applicant.loan_int_rate <= profile["rate_max"]:
+            warnings.append(RangeWarning(feature="loan_int_rate_for_grade",
+                                         label=f"Interest rate for grade {applicant.loan_grade}",
+                                         value=applicant.loan_int_rate, min=profile["rate_min"], max=profile["rate_max"]))
         return warnings
 
     # ------------------------------------------------------------------ public API

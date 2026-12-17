@@ -469,6 +469,14 @@ def build_schema(ns: dict) -> dict:
     # Bounds of derived inputs, so the API can flag applications outside what the model was trained on
     lti = train_df["loan_amnt"] / train_df["person_income"]
     derived = {"loan_to_income": clean({"min": lti.min(), "max": lti.max()})}
+    # Interest-rate band and default rate per lender grade: the rate is set almost entirely by the grade
+    grade_profile = {}
+    for grade, group in train_df.groupby("loan_grade"):
+        rate = group["loan_int_rate"].dropna()
+        grade_profile[grade] = clean({
+            "rate_min": rate.min(), "rate_q1": rate.quantile(0.25), "rate_median": rate.median(),
+            "rate_q3": rate.quantile(0.75), "rate_max": rate.max(),
+            "default_rate": group[ns["TARGET"]].mean(), "applicants": len(group)})
 
     # Preset applicants from the test set, picked by the final model's test probability
     prob = ns["test_prob"][ns["FINAL_MODEL"]]
@@ -477,8 +485,8 @@ def build_schema(ns: dict) -> dict:
         i = int(np.argmin(np.abs(prob - target)))
         row = test_df.iloc[i]
         presets.append({"label": label, "inputs": clean(row[ns["FULL_COLS"]].drop("loan_percent_income").to_dict())})
-    return {"numeric": numeric, "derived": derived, "categorical": categorical, "grade_order": ns["GRADE_ORDER"],
-            "presets": presets}
+    return {"numeric": numeric, "derived": derived, "grade_profile": grade_profile, "categorical": categorical,
+            "grade_order": ns["GRADE_ORDER"], "presets": presets}
 
 
 BUILDERS = {
