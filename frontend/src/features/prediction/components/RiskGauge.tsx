@@ -23,7 +23,7 @@ export function RiskGauge({ probability, threshold }: { probability: number; thr
             splitNumber: 4,
             axisLine: {
               lineStyle: {
-                width: 14,
+                width: t.marks.gaugeWidth,
                 color: [
                   [threshold, t.good],
                   [0.5, t.serious],
@@ -32,17 +32,17 @@ export function RiskGauge({ probability, threshold }: { probability: number; thr
               },
             },
             progress: { show: false },
-            pointer: { length: '58%', width: 5, offsetCenter: [0, 0], itemStyle: { color: t.text } },
-            anchor: { show: true, size: 12, itemStyle: { color: t.surface, borderColor: t.text, borderWidth: 3 } },
-            axisTick: { distance: -14, length: 5, lineStyle: { color: t.surface, width: 1 } },
-            splitLine: { distance: -14, length: 14, lineStyle: { color: t.surface, width: 2 } },
-            axisLabel: { distance: 20, color: t.textMuted, fontSize: 10, formatter: (v: number) => `${Math.round(v * 100)}%` },
+            pointer: { length: '58%', width: t.marks.gaugePointerWidth, offsetCenter: [0, 0], itemStyle: { color: t.text } },
+            anchor: { show: true, size: t.marks.gaugeAnchor, itemStyle: { color: t.surface, borderColor: t.text, borderWidth: t.marks.gaugeAnchorRing } },
+            axisTick: { distance: -t.marks.gaugeWidth, length: t.marks.gaugeTick, lineStyle: { color: t.surface, width: t.marks.ruleWidth } },
+            splitLine: { distance: -t.marks.gaugeWidth, length: t.marks.gaugeWidth, lineStyle: { color: t.surface, width: t.marks.lineWidth } },
+            axisLabel: { distance: t.marks.gaugeLabelDistance, color: t.textMuted, fontSize: t.font.xs, formatter: (v: number) => `${Math.round(v * 100)}%` },
             title: { show: false },
             detail: {
               valueAnimation: true,
               offsetCenter: [0, '34%'],
-              fontSize: 30,
-              fontWeight: 700,
+              fontSize: t.font.display,
+              fontWeight: t.fontWeightBold,
               fontFamily: t.fontSans,
               color: t.text,
               formatter: (v: number) => `${(v * 100).toFixed(1)}%`,

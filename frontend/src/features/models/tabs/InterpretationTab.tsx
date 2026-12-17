@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { EChart } from '@/components/charts/EChart'
 import { ShapWaterfall } from '@/components/charts/ShapWaterfall'
-import { marks, modelColor, signColor, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
+import { modelColor, signColor, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
 import { Badge } from '@/components/ui/Badge'
 import { Callout } from '@/components/ui/Callout'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
@@ -32,7 +32,7 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
         and lets the XGBoost model and the logistic benchmark be compared on equal terms.
       </Callout>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_1.4fr]">
+      <div className="grid gap-6 xl:grid-minor-major">
         <Card>
           <CardHeader title="Global importance (mean |SHAP|)" description="Average size of each feature's push, across the training set." />
           <CardBody>
@@ -47,9 +47,9 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
                 series: [
                   {
                     type: 'bar',
-                    barMaxWidth: 16,
-                    itemStyle: { color: t.series[0], borderRadius: marks.barRadiusH },
-                    label: { show: true, position: 'right', color: t.textMuted, fontSize: 10, formatter: (p: { value: number }) => p.value.toFixed(2) },
+                    barMaxWidth: t.marks.bar.md,
+                    itemStyle: { color: t.series[0], borderRadius: t.marks.barRadiusH },
+                    label: { show: true, position: 'right', color: t.textMuted, fontSize: t.font.xs, formatter: (p: { value: number }) => p.value.toFixed(2) },
                     data: shapRank.map(([, v]) => v),
                   },
                 ],
@@ -84,10 +84,10 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
                   orient: 'vertical',
                   right: 0,
                   top: 'middle',
-                  itemHeight: 140,
-                  itemWidth: 10,
+                  itemHeight: t.marks.colorbarLength,
+                  itemWidth: t.marks.legendSwatch,
                   text: ['High', 'Low'],
-                  textStyle: { color: t.textMuted, fontSize: 10 },
+                  textStyle: { color: t.textMuted, fontSize: t.font.xs },
                   calculable: false,
                   inRange: { color: [t.divergingNeg, t.divergingMid, t.divergingPos] },
                 },
@@ -104,7 +104,7 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
                 series: [
                   {
                     type: 'scatter',
-                    symbolSize: 4,
+                    symbolSize: t.marks.dotSizeDense,
                     large: true,
                     itemStyle: { opacity: 0.75 },
                     data: bees.flatMap((b, fi) => b.shap.map((s, i) => [s, fi + jitter(fi * 2000 + i) * 0.7, b.value_pct[i]])),
@@ -146,10 +146,10 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
                   series: [
                     {
                       type: 'bar',
-                      barMaxWidth: 18,
+                      barMaxWidth: t.marks.bar.lg,
                       data: entries.map(([, v]) => ({
                         value: v,
-                        itemStyle: { color: signColor(t, v), borderRadius: v >= 0 ? marks.barRadiusH : [4, 0, 0, 4] },
+                        itemStyle: { color: signColor(t, v), borderRadius: v >= 0 ? t.marks.barRadiusH : t.marks.barRadiusHNeg },
                       })),
                     },
                   ],
@@ -196,7 +196,7 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
                 series: HOME_ORDER.map((h, i) => ({
                   name: titleCase(h),
                   type: 'scatter',
-                  symbolSize: 5,
+                  symbolSize: t.marks.dotSize,
                   itemStyle: { color: t.series[i], opacity: 0.7 },
                   data: I.dependence[h].lti.map((x, j) => [x, I.dependence[h][depMode][j]]),
                 })),
@@ -220,7 +220,7 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
             />
           }
         />
-        <CardBody className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <CardBody className="grid gap-6 lg:grid-major-minor">
           <ShapWaterfall
             baseValue={example.base_value}
             items={example.contributions.map((c) => ({ label: featureName(c.feature), value: c.value, shap: c.shap }))}
@@ -235,7 +235,7 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               {Object.entries(example.inputs).map(([k, v]) => (
                 <div key={k} className="min-w-0">
-                  <dt className="truncate text-[11px] text-muted">{featureName(k)}</dt>
+                  <dt className="truncate text-caption text-muted">{featureName(k)}</dt>
                   <dd className="font-medium text-text tabular">
                     {v == null ? 'unknown' : typeof v === 'number' ? (k === 'person_income' || k === 'loan_amnt' ? fmt.money(v) : k === 'loan_percent_income' ? fmt.pct(v, 0) : v) : titleCase(v)}
                   </dd>
@@ -277,15 +277,15 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
                 series: [
                   {
                     type: 'line',
-                    symbolSize: marks.symbolSize,
-                    lineStyle: { width: marks.lineWidth },
-                    itemStyle: { color: t.series[0], borderColor: t.surface, borderWidth: 2 },
+                    symbolSize: t.marks.symbolSize,
+                    lineStyle: { width: t.marks.lineWidth },
+                    itemStyle: { color: t.series[0], borderColor: t.surface, borderWidth: t.marks.ringWidth },
                     data: I.what_if.map((r) => r.probability),
                     markLine: {
                       silent: true,
                       symbol: 'none',
-                      lineStyle: { color: t.critical, type: 'dashed', width: 1 },
-                      label: { formatter: `decline ≥ ${I.threshold}`, color: t.textMuted, fontSize: 10, position: 'insideStartTop' },
+                      lineStyle: { color: t.critical, type: 'dashed', width: t.marks.ruleWidth },
+                      label: { formatter: `decline ≥ ${I.threshold}`, color: t.textMuted, fontSize: t.font.xs, position: 'insideStartTop' },
                       data: [{ yAxis: I.threshold }],
                     },
                   },
@@ -309,9 +309,9 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
                 series: [
                   {
                     type: 'bar',
-                    barMaxWidth: 16,
-                    itemStyle: { color: t.series[0], borderRadius: marks.barRadiusH },
-                    label: { show: true, position: 'right', color: t.textMuted, fontSize: 10, formatter: (p: { value: number }) => p.value.toFixed(2) },
+                    barMaxWidth: t.marks.bar.md,
+                    itemStyle: { color: t.series[0], borderRadius: t.marks.barRadiusH },
+                    label: { show: true, position: 'right', color: t.textMuted, fontSize: t.font.xs, formatter: (p: { value: number }) => p.value.toFixed(2) },
                     data: I.interactions.map((r) => r.strength),
                   },
                 ],
@@ -339,9 +339,9 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
               series: [permA, permB].map((m) => ({
                 name: m,
                 type: 'bar',
-                barMaxWidth: 10,
-                barGap: '30%',
-                itemStyle: { color: modelColor(t, m), borderRadius: marks.barRadiusH },
+                barMaxWidth: t.marks.bar.xs,
+                barGap: t.marks.barGap,
+                itemStyle: { color: modelColor(t, m), borderRadius: t.marks.barRadiusH },
                 data: permRows.map((r) => r[`${m}|mean`]),
               })),
             })}
@@ -371,9 +371,9 @@ export function InterpretationTab({ interpretation: I }: { interpretation: Inter
                     series: [
                       {
                         type: 'bar',
-                        barMaxWidth: 16,
-                        itemStyle: { color: t.series[1], borderRadius: marks.barRadiusH },
-                        label: { show: true, position: 'right', color: t.textMuted, fontSize: 10, formatter: (p: { value: number }) => `${p.value.toFixed(1)}×` },
+                        barMaxWidth: t.marks.bar.md,
+                        itemStyle: { color: t.series[1], borderRadius: t.marks.barRadiusH },
+                        label: { show: true, position: 'right', color: t.textMuted, fontSize: t.font.xs, formatter: (p: { value: number }) => `${p.value.toFixed(1)}×` },
                         data: Object.values(odds),
                       },
                     ],

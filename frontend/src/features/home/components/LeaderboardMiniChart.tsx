@@ -1,5 +1,4 @@
 import { EChart } from '@/components/charts/EChart'
-import { marks } from '@/components/charts/helpers'
 import type { LeaderboardRow } from '@/types/results'
 
 const EXCLUDE = /Dummy|only/
@@ -22,20 +21,20 @@ export function LeaderboardMiniChart({ rows, highlight }: { rows: LeaderboardRow
             `<b>${p.name}</b><br/>ROC-AUC ${p.value.toFixed(4)} ± ${data[p.dataIndex].roc_auc_std.toFixed(4)}`,
         },
         xAxis: { type: 'value', min: 0.85, max: 0.95, interval: 0.025, axisLabel: { formatter: (v: number) => v.toFixed(3) } },
-        yAxis: { type: 'category', data: data.map((d) => d.model), axisLabel: { color: t.textMuted, fontSize: 11 } },
+        yAxis: { type: 'category', data: data.map((d) => d.model), axisLabel: { color: t.textMuted, fontSize: t.font.sm } },
         series: [
           {
             type: 'bar',
-            barMaxWidth: 16,
+            barMaxWidth: t.marks.bar.md,
             data: data.map((d) => ({
               value: d.roc_auc,
-              itemStyle: { color: d.model === highlight ? t.accent : t.series[0], opacity: d.model === highlight ? 1 : 0.55, borderRadius: marks.barRadiusH },
+              itemStyle: { color: d.model === highlight ? t.accent : t.series[0], opacity: d.model === highlight ? 1 : 0.55, borderRadius: t.marks.barRadiusH },
             })),
             label: {
               show: true,
               position: 'right',
               color: t.textMuted,
-              fontSize: 11,
+              fontSize: t.font.sm,
               formatter: (p: { value: number }) => p.value.toFixed(3),
             },
           },

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { EChart } from '@/components/charts/EChart'
 import type { ChartTokens } from '@/components/charts/chartTheme'
-import { marks, MODEL_ORDER, modelColor, pct, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
+import { MODEL_ORDER, modelColor, pct, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
 import { Callout } from '@/components/ui/Callout'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { DataTable } from '@/components/ui/DataTable'
@@ -32,12 +32,12 @@ function curveOption(
         name: legendLabel(m),
         type: 'line',
         showSymbol: false,
-        lineStyle: { width: marks.lineWidth },
+        lineStyle: { width: t.marks.lineWidth },
         itemStyle: { color: modelColor(t, m) },
         data: get(m).x.map((x, i) => [x, get(m).y[i]]),
       })),
       ...(diagonal
-        ? [{ name: 'reference', type: 'line', silent: true, symbol: 'none', lineStyle: { width: 1, type: 'dashed', color: t.axis }, data: diagonal }]
+        ? [{ name: 'reference', type: 'line', silent: true, symbol: 'none', lineStyle: { width: t.marks.ruleWidth, type: 'dashed', color: t.axis }, data: diagonal }]
         : []),
     ],
   }
@@ -95,12 +95,12 @@ export function CurvesTab({ models, baseRate }: { models: Models; baseRate: numb
                   ...shown.map((m) => ({
                     name: m,
                     type: 'line',
-                    symbolSize: marks.symbolSize,
-                    lineStyle: { width: marks.lineWidth },
-                    itemStyle: { color: modelColor(t, m), borderColor: t.surface, borderWidth: 2 },
+                    symbolSize: t.marks.symbolSize,
+                    lineStyle: { width: t.marks.lineWidth },
+                    itemStyle: { color: modelColor(t, m), borderColor: t.surface, borderWidth: t.marks.ringWidth },
                     data: models.calibration[m].predicted.map((x, i) => [x, models.calibration[m].actual[i]]),
                   })),
-                  { name: 'perfect', type: 'line', silent: true, symbol: 'none', lineStyle: { width: 1, type: 'dashed', color: t.axis }, data: [[0, 0], [1, 1]] },
+                  { name: 'perfect', type: 'line', silent: true, symbol: 'none', lineStyle: { width: t.marks.ruleWidth, type: 'dashed', color: t.axis }, data: [[0, 0], [1, 1]] },
                 ],
               })}
             />
@@ -123,7 +123,7 @@ export function CurvesTab({ models, baseRate }: { models: Models; baseRate: numb
         </Card>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid gap-6 xl:grid-aside">
         <Card>
           <CardHeader title="Summary of the selected models" />
           <CardBody>

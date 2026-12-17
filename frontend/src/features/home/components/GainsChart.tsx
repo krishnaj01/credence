@@ -1,5 +1,5 @@
 import { EChart } from '@/components/charts/EChart'
-import { marks, modelColor, pct, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
+import { modelColor, pct, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
 import type { Evaluation } from '@/types/results'
 
 /** Cumulative share of defaults caught when declining the riskiest x% first (test set). */
@@ -29,8 +29,8 @@ export function GainsChart({ evaluation, height = 300 }: { evaluation: Evaluatio
             name: m,
             type: 'line',
             smooth: 0.2,
-            symbolSize: marks.symbolSize,
-            lineStyle: { width: marks.lineWidth },
+            symbolSize: t.marks.symbolSize,
+            lineStyle: { width: t.marks.lineWidth },
             itemStyle: { color: modelColor(t, m) },
             data: x.map((v, i) => [v, i === 0 ? 0 : evaluation.gains[m][i - 1].cum_pct_of_defaults]),
           })),
@@ -39,7 +39,7 @@ export function GainsChart({ evaluation, height = 300 }: { evaluation: Evaluatio
             type: 'line',
             silent: true,
             symbol: 'none',
-            lineStyle: { width: 1, type: 'dashed', color: t.axis },
+            lineStyle: { width: t.marks.ruleWidth, type: 'dashed', color: t.axis },
             data: [[0, 0], [1, 1]],
           },
           {
@@ -47,7 +47,7 @@ export function GainsChart({ evaluation, height = 300 }: { evaluation: Evaluatio
             type: 'line',
             silent: true,
             symbol: 'none',
-            lineStyle: { width: 1, type: 'dotted', color: t.axis },
+            lineStyle: { width: t.marks.ruleWidth, type: 'dotted', color: t.axis },
             data: [[0, 0], [baseRate, 1], [1, 1]],
           },
         ],

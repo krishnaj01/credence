@@ -56,7 +56,7 @@ export function ShapWaterfall({ items, baseValue, maxRows = 10, height }: ShapWa
           type: 'category',
           inverse: true,
           data: labels,
-          axisLabel: { width: 220, overflow: 'truncate' },
+          axisLabel: { width: t.marks.labelWidth, overflow: 'truncate' },
         },
         series: [
           {
@@ -75,15 +75,15 @@ export function ShapWaterfall({ items, baseValue, maxRows = 10, height }: ShapWa
               const w = Math.max(2, Math.abs(b[0] - a[0]))
               return {
                 type: 'rect',
-                shape: { x: Math.min(a[0], b[0]), y: a[1] - h / 2, width: w, height: h, r: 4 },
+                shape: { x: Math.min(a[0], b[0]), y: a[1] - h / 2, width: w, height: h, r: t.marks.barRadius },
                 style: { fill: api.visual('color') },
               }
             },
             markLine: {
               silent: true,
               symbol: 'none',
-              lineStyle: { color: t.textMuted, type: 'dashed', width: 1 },
-              label: { color: t.textMuted, fontSize: 10, position: 'start' },
+              lineStyle: { color: t.textMuted, type: 'dashed', width: t.marks.ruleWidth },
+              label: { color: t.textMuted, fontSize: t.font.xs, position: 'start' },
               data: [
                 { xAxis: baseValue, label: { formatter: `base ${(sigmoid(baseValue) * 100).toFixed(0)}%` } },
                 { xAxis: final, lineStyle: { color: t.text, type: 'solid' }, label: { show: false } },

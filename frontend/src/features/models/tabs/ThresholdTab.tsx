@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { EChart } from '@/components/charts/EChart'
-import { marks, sequentialSteps, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
+import { sequentialSteps, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
 import { Button } from '@/components/ui/Button'
 import { Callout } from '@/components/ui/Callout'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
@@ -61,13 +61,13 @@ export function ThresholdTab({ models }: { models: Models }) {
               className="range"
               style={{ ['--range-fill' as string]: `${sliderPct}%` }}
             />
-            <div className="flex justify-between text-[11px] text-faint">
+            <div className="flex justify-between text-caption text-faint">
               <span>0.01 · decline almost everyone</span>
               <span>0.99 · approve almost everyone</span>
             </div>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+          <div className="grid gap-6 lg:grid-major-minor">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {[
                 { label: 'Recall (defaults caught)', v: fmt.pct(row.recall), d: row.recall - chosenRow.recall, pct: true },
@@ -80,9 +80,9 @@ export function ThresholdTab({ models }: { models: Models }) {
                 const better = s.d == null || s.neutral ? null : s.lowerBetter ? s.d < 0 : s.d > 0
                 return (
                   <div key={s.label} className="rounded-md border border-border bg-surface-2/40 p-3">
-                    <p className="text-[11px] text-muted">{s.label}</p>
+                    <p className="text-caption text-muted">{s.label}</p>
                     <p className="mt-1 text-lg font-bold text-text tabular">{s.v}</p>
-                    <p className="text-[11px] text-faint tabular">
+                    <p className="text-caption text-faint tabular">
                       {s.sub ??
                         (Math.abs(s.d!) < 1e-9
                           ? 'chosen value'
@@ -123,7 +123,7 @@ export function ThresholdTab({ models }: { models: Models }) {
                     name: ['Recall', 'Precision', 'F1', 'Declined share'][i],
                     type: 'line',
                     showSymbol: false,
-                    lineStyle: { width: marks.lineWidth, type: k === 'declined_share' ? 'dashed' : 'solid' },
+                    lineStyle: { width: t.marks.lineWidth, type: k === 'declined_share' ? 'dashed' : 'solid' },
                     itemStyle: { color: t.series[i] },
                     data: th.table.map((r) => [r.threshold, r[k]]),
                   })),
@@ -133,7 +133,7 @@ export function ThresholdTab({ models }: { models: Models }) {
                     markLine: {
                       silent: true,
                       symbol: 'none',
-                      lineStyle: { color: t.text, width: 1 },
+                      lineStyle: { color: t.text, width: t.marks.ruleWidth },
                       label: { formatter: row.threshold.toFixed(2), color: t.text },
                       data: [{ xAxis: row.threshold }],
                     },
@@ -174,13 +174,13 @@ export function ThresholdTab({ models }: { models: Models }) {
                       name: `${c}:1`,
                       type: 'line',
                       showSymbol: false,
-                      lineStyle: { width: c === th.cost_ratio ? 3 : marks.lineWidth },
+                      lineStyle: { width: c === th.cost_ratio ? 3 : t.marks.lineWidth },
                       itemStyle: { color: colors[i] },
                       data,
                       markPoint: {
                         symbol: 'circle',
-                        symbolSize: marks.symbolSize + 2,
-                        itemStyle: { color: colors[i], borderColor: t.surface, borderWidth: 2 },
+                        symbolSize: t.marks.symbolSize + 2,
+                        itemStyle: { color: colors[i], borderColor: t.surface, borderWidth: t.marks.ringWidth },
                         label: { show: false },
                         data: [{ coord: best }],
                       },
@@ -188,7 +188,7 @@ export function ThresholdTab({ models }: { models: Models }) {
                         markLine: {
                           silent: true,
                           symbol: 'none',
-                          lineStyle: { color: t.text, width: 1 },
+                          lineStyle: { color: t.text, width: t.marks.ruleWidth },
                           label: { show: false },
                           data: [{ xAxis: row.threshold }],
                         },

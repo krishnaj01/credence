@@ -1,6 +1,6 @@
 import { CheckCircle2, MinusCircle } from 'lucide-react'
 import { EChart } from '@/components/charts/EChart'
-import { marks, MODEL_ORDER, modelColor } from '@/components/charts/helpers'
+import { MODEL_ORDER, modelColor } from '@/components/charts/helpers'
 import { Callout } from '@/components/ui/Callout'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { DataTable } from '@/components/ui/DataTable'
@@ -65,9 +65,9 @@ export function SignificanceTab({ models }: { models: Models }) {
               series: foldModels.map((m) => ({
                 name: m,
                 type: 'line',
-                symbolSize: marks.symbolSize,
-                lineStyle: { width: marks.lineWidth },
-                itemStyle: { color: modelColor(t, m), borderColor: t.surface, borderWidth: 2 },
+                symbolSize: t.marks.symbolSize,
+                lineStyle: { width: t.marks.lineWidth },
+                itemStyle: { color: modelColor(t, m), borderColor: t.surface, borderWidth: t.marks.ringWidth },
                 data: models.fold_auc[m],
               })),
             })}

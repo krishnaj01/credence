@@ -1,26 +1,14 @@
 import type { ChartTokens } from './chartTheme'
 
-/** Mark specs shared by all charts (thin marks, rounded data ends, 2px lines, >= 8px markers). */
-export const marks = {
-  barWidth: '58%',
-  barMaxWidth: 26,
-  barRadiusV: [4, 4, 0, 0] as [number, number, number, number],
-  barRadiusH: [0, 4, 4, 0] as [number, number, number, number],
-  lineWidth: 2,
-  symbolSize: 8,
-}
-
 export const pct = (v: number, digits = 0) => `${(v * 100).toFixed(digits)}%`
 
-/** Tooltip row: coloured marker + label + value, written in text tokens (never the series colour). */
+/** Tooltip row: coloured marker + label + value, written in text tokens (never the series colour). Styles: globals.css */
 export function tooltipRow(color: string, label: string, value: string) {
-  return `<div style="display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:160px">
-    <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:${color}"></span>${label}</span>
-    <b style="font-variant-numeric:tabular-nums">${value}</b></div>`
+  return `<div class="chart-tooltip-row"><span class="chart-tooltip-label"><span class="chart-tooltip-swatch" style="--swatch:${color}"></span>${label}</span><b class="chart-tooltip-value">${value}</b></div>`
 }
 
 export function tooltipTitle(title: string) {
-  return `<div style="font-weight:600;margin-bottom:4px">${title}</div>`
+  return `<div class="chart-tooltip-title">${title}</div>`
 }
 
 /** Bar fill for a signed value on the diverging pair (risk up = red pole, risk down = teal pole). */

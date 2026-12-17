@@ -87,12 +87,12 @@ export function InformationTab({ analysis }: { analysis: Analysis }) {
                   return `<b>${b.bin}</b><br/>WoE ${b.woe.toFixed(3)} · ${b.good.toLocaleString()} good / ${b.bad.toLocaleString()} bad`
                 },
               },
-              xAxis: { type: 'category', data: bins.map((b) => b.bin), axisLabel: { interval: 0, rotate: woe === 'woe_income' ? 30 : 0, fontSize: 10 } },
+              xAxis: { type: 'category', data: bins.map((b) => b.bin), axisLabel: { interval: 0, rotate: woe === 'woe_income' ? 30 : 0, fontSize: t.font.xs } },
               yAxis: { type: 'value', name: 'WoE', nameLocation: 'middle', nameGap: 36 },
               series: [
                 {
                   type: 'bar',
-                  barMaxWidth: 26,
+                  barMaxWidth: t.marks.bar.max,
                   data: bins.map((b) => ({
                     value: b.woe,
                     itemStyle: { color: signColor(t, -b.woe), borderRadius: b.woe >= 0 ? [4, 4, 0, 0] : [0, 0, 4, 4] },

@@ -1,5 +1,5 @@
 import { EChart } from '@/components/charts/EChart'
-import { marks, modelColor } from '@/components/charts/helpers'
+import { modelColor } from '@/components/charts/helpers'
 import { Callout } from '@/components/ui/Callout'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { fmt } from '@/lib/format'
@@ -41,9 +41,9 @@ export function TuningTab({ models }: { models: Models }) {
                 return {
                   name: m,
                   type: 'line',
-                  symbolSize: marks.symbolSize,
-                  lineStyle: { width: marks.lineWidth, color },
-                  itemStyle: { color, borderColor: t.surface, borderWidth: 2 },
+                  symbolSize: t.marks.symbolSize,
+                  lineStyle: { width: t.marks.lineWidth, color },
+                  itemStyle: { color, borderColor: t.surface, borderWidth: t.marks.ringWidth },
                   data: tune.configs.map((c, i) => [i + 1, c.roc_auc]),
                 }
               }),
@@ -63,7 +63,7 @@ export function TuningTab({ models }: { models: Models }) {
               <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {Object.entries(tune.best_params).map(([k, v]) => (
                   <div key={k} className="rounded-sm border border-border bg-surface-2/50 px-3 py-2">
-                    <dt className="font-mono text-[11px] text-muted">{k}</dt>
+                    <dt className="font-mono text-caption text-muted">{k}</dt>
                     <dd className="font-semibold text-text tabular">{Number.isInteger(v) ? v : v.toFixed(3)}</dd>
                   </div>
                 ))}

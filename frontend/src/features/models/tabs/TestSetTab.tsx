@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { EChart } from '@/components/charts/EChart'
-import { marks, modelColor, pct, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
+import { modelColor, pct, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
 import { Callout } from '@/components/ui/Callout'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { DataTable } from '@/components/ui/DataTable'
@@ -40,7 +40,7 @@ export function TestSetTab({ evaluation: E, overview }: { evaluation: Evaluation
         />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.35fr_1fr]">
+      <div className="grid gap-6 xl:grid-major-minor">
         <Card>
           <CardHeader title="Cross-validation vs test" description="Test scores land within 0.01 of cross-validation for both models: the choices made on the folds carried over to unseen data." />
           <CardBody>
@@ -117,13 +117,13 @@ export function TestSetTab({ evaluation: E, overview }: { evaluation: Evaluation
                 xAxis: { type: 'value', min: 0, max: 1, name: 'Predicted', nameLocation: 'middle', nameGap: 26, axisLabel: { formatter: (v: number) => pct(v) } },
                 yAxis: { type: 'value', min: 0, max: 1, name: 'Observed', nameLocation: 'middle', nameGap: 44, axisLabel: { formatter: (v: number) => pct(v) } },
                 series: [
-                  { type: 'line', silent: true, symbol: 'none', lineStyle: { color: t.neutral, type: 'dashed', width: 1 }, data: [[0, 0], [1, 1]], tooltip: { show: false } },
+                  { type: 'line', silent: true, symbol: 'none', lineStyle: { color: t.neutral, type: 'dashed', width: t.marks.ruleWidth }, data: [[0, 0], [1, 1]], tooltip: { show: false } },
                   ...[final, bench].map((m) => ({
                     name: m,
                     type: 'line',
-                    symbolSize: marks.symbolSize,
-                    lineStyle: { width: marks.lineWidth },
-                    itemStyle: { color: modelColor(t, m), borderColor: t.surface, borderWidth: 2 },
+                    symbolSize: t.marks.symbolSize,
+                    lineStyle: { width: t.marks.lineWidth },
+                    itemStyle: { color: modelColor(t, m), borderColor: t.surface, borderWidth: t.marks.ringWidth },
                     data: E.calibration[m].predicted.map((x, i) => [x, E.calibration[m].actual[i]]),
                   })),
                 ],
@@ -171,9 +171,9 @@ export function TestSetTab({ evaluation: E, overview }: { evaluation: Evaluation
                   ].map((s) => ({
                     name: s.name,
                     type: 'bar',
-                    barMaxWidth: 14,
-                    barGap: '20%',
-                    itemStyle: { color: s.color, borderRadius: marks.barRadiusV },
+                    barMaxWidth: t.marks.bar.sm,
+                    barGap: t.marks.barGapTight,
+                    itemStyle: { color: s.color, borderRadius: t.marks.barRadiusV },
                     data: rows.map((r) => r[s.key as 'recall']),
                   })),
                 }
@@ -216,7 +216,7 @@ export function TestSetTab({ evaluation: E, overview }: { evaluation: Evaluation
         </CardBody>
       </Card>
 
-      <div className="grid gap-6 xl:grid-cols-[1.25fr_1fr]">
+      <div className="grid gap-6 xl:grid-major-minor">
         <Card>
           <CardHeader title="Who are the errors?" description="Profile of each outcome group at the chosen threshold." />
           <CardBody>
@@ -255,9 +255,9 @@ export function TestSetTab({ evaluation: E, overview }: { evaluation: Evaluation
                   series: ['FN: default missed', 'TP: default caught'].map((k, i) => ({
                     name: k,
                     type: 'bar',
-                    barMaxWidth: 10,
-                    barGap: '30%',
-                    itemStyle: { color: t.series[i === 0 ? 1 : 0], borderRadius: 4 },
+                    barMaxWidth: t.marks.bar.xs,
+                    barGap: t.marks.barGap,
+                    itemStyle: { color: t.series[i === 0 ? 1 : 0], borderRadius: t.marks.barRadius },
                     data: rows.map((r) => r[k]),
                   })),
                 }

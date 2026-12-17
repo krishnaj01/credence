@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { EChart } from '@/components/charts/EChart'
-import { marks } from '@/components/charts/helpers'
 import { Badge } from '@/components/ui/Badge'
 import { Callout } from '@/components/ui/Callout'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
@@ -94,16 +93,16 @@ export function LeaderboardTab({ models, final }: { models: Models; final: strin
                   },
                 },
                 xAxis: { type: 'value', min: Math.max(0, +(lo - pad).toFixed(3)), max: +(hi + pad).toFixed(3), axisLabel: { formatter: (v: number) => v.toFixed(3) } },
-                yAxis: { type: 'category', data: chartRows.map((r) => r.model), axisLabel: { fontSize: 11 } },
+                yAxis: { type: 'category', data: chartRows.map((r) => r.model), axisLabel: { fontSize: t.font.sm } },
                 series: [
                   {
                     type: 'bar',
-                    barMaxWidth: 16,
+                    barMaxWidth: t.marks.bar.md,
                     data: chartRows.map((r) => ({
                       value: r[metric],
-                      itemStyle: { color: r.model === final ? t.accent : t.series[0], opacity: r.model === final ? 1 : 0.6, borderRadius: marks.barRadiusH },
+                      itemStyle: { color: r.model === final ? t.accent : t.series[0], opacity: r.model === final ? 1 : 0.6, borderRadius: t.marks.barRadiusH },
                     })),
-                    label: { show: true, position: 'right', color: t.textMuted, fontSize: 10, formatter: (p: { value: number }) => p.value.toFixed(3) },
+                    label: { show: true, position: 'right', color: t.textMuted, fontSize: t.font.xs, formatter: (p: { value: number }) => p.value.toFixed(3) },
                   },
                 ],
               }

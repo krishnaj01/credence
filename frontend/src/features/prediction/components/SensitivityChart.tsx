@@ -1,5 +1,5 @@
 import { EChart } from '@/components/charts/EChart'
-import { marks, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
+import { tooltipRow, tooltipTitle } from '@/components/charts/helpers'
 import { fmt } from '@/lib/format'
 import type { Sensitivity, SensitivityFeature } from '@/types/results'
 
@@ -39,7 +39,7 @@ export function SensitivityChart({ data }: { data: Sensitivity }) {
             type: 'line',
             step: false,
             showSymbol: false,
-            lineStyle: { width: marks.lineWidth, color: t.series[0] },
+            lineStyle: { width: t.marks.lineWidth, color: t.series[0] },
             itemStyle: { color: t.series[0] },
             areaStyle: { color: t.series[0], opacity: 0.08 },
             data: points.map((p) => [p.value, p.probability]),
@@ -54,15 +54,15 @@ export function SensitivityChart({ data }: { data: Sensitivity }) {
               data: [
                 {
                   yAxis: threshold,
-                  lineStyle: { color: t.critical, type: 'dashed', width: 1 },
-                  label: { formatter: `decline ≥ ${threshold}`, position: 'insideStartTop', color: t.textMuted, fontSize: 10 },
+                  lineStyle: { color: t.critical, type: 'dashed', width: t.marks.ruleWidth },
+                  label: { formatter: `decline ≥ ${threshold}`, position: 'insideStartTop', color: t.textMuted, fontSize: t.font.xs },
                 },
                 ...(current_value != null
                   ? [
                       {
                         xAxis: current_value,
-                        lineStyle: { color: t.text, type: 'solid', width: 1 },
-                        label: { formatter: 'current', position: 'end', color: t.text, fontSize: 10 },
+                        lineStyle: { color: t.text, type: 'solid', width: t.marks.ruleWidth },
+                        label: { formatter: 'current', position: 'end', color: t.text, fontSize: t.font.xs },
                       },
                     ]
                   : []),

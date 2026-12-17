@@ -1,5 +1,5 @@
 import type { ChartTokens } from '@/components/charts/chartTheme'
-import { marks, pct, sequentialSteps, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
+import { pct, sequentialSteps, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
 import { featureName } from '@/lib/format'
 import type { Analysis, Matrix } from '@/types/results'
 
@@ -28,7 +28,7 @@ export function distributionOption(t: ChartTokens, a: Analysis, feature: string)
       type: 'line',
       step: 'middle',
       showSymbol: false,
-      lineStyle: { width: marks.lineWidth, color: s.color },
+      lineStyle: { width: t.marks.lineWidth, color: s.color },
       itemStyle: { color: s.color },
       areaStyle: { color: s.color, opacity: 0.12 },
       data: centers.map((c, i) => [c, s.data[i]]),
@@ -47,21 +47,21 @@ export function rateBarsOption(t: ChartTokens, labels: string[], rates: number[]
         tooltipRow(t.series[0], 'Default rate', pct(rates[p.dataIndex], 1)) +
         tooltipRow(t.neutral, 'Applicants', counts[p.dataIndex].toLocaleString()),
     },
-    xAxis: { type: 'category', data: labels, axisLabel: { interval: 0, rotate: labels.some((l) => l.length > 8) ? 35 : 0, fontSize: 10 } },
+    xAxis: { type: 'category', data: labels, axisLabel: { interval: 0, rotate: labels.some((l) => l.length > 8) ? 35 : 0, fontSize: t.font.xs } },
     yAxis: { type: 'value', min: 0, max: 1, axisLabel: { formatter: (v: number) => pct(v) } },
     series: [
       {
         type: 'bar',
-        barMaxWidth: marks.barMaxWidth,
+        barMaxWidth: t.marks.barMaxWidth,
         data: rates.map((r, i) => ({
           value: r,
-          itemStyle: { color: highlight?.(labels[i]) ? t.neutral : t.series[0], borderRadius: marks.barRadiusV },
+          itemStyle: { color: highlight?.(labels[i]) ? t.neutral : t.series[0], borderRadius: t.marks.barRadiusV },
         })),
         markLine: {
           silent: true,
           symbol: 'none',
-          lineStyle: { color: t.text, type: 'dashed', width: 1, opacity: 0.6 },
-          label: { formatter: `overall ${pct(overall, 1)}`, color: t.textMuted, fontSize: 10, position: 'insideEndTop' },
+          lineStyle: { color: t.text, type: 'dashed', width: t.marks.ruleWidth, opacity: 0.6 },
+          label: { formatter: `overall ${pct(overall, 1)}`, color: t.textMuted, fontSize: t.font.xs, position: 'insideEndTop' },
           data: [{ yAxis: overall }],
         },
       },
@@ -92,8 +92,8 @@ export function heatmapOption(
         )
       },
     },
-    xAxis: { type: 'category', data: cols, name: opts.xName, nameLocation: 'middle', nameGap: 28, splitArea: { show: false }, axisLabel: { fontSize: 10, interval: 0 } },
-    yAxis: { type: 'category', data: rows, axisLabel: { fontSize: 10 } },
+    xAxis: { type: 'category', data: cols, name: opts.xName, nameLocation: 'middle', nameGap: 28, splitArea: { show: false }, axisLabel: { fontSize: t.font.xs, interval: 0 } },
+    yAxis: { type: 'category', data: rows, axisLabel: { fontSize: t.font.xs } },
     visualMap: {
       min: opts.diverging ? -1 : 0,
       max: 1,
@@ -101,9 +101,9 @@ export function heatmapOption(
       orient: 'horizontal',
       left: 'center',
       bottom: 0,
-      itemWidth: 10,
-      itemHeight: 140,
-      textStyle: { color: t.textMuted, fontSize: 10 },
+      itemWidth: t.marks.legendSwatch,
+      itemHeight: t.marks.colorbarLength,
+      textStyle: { color: t.textMuted, fontSize: t.font.xs },
       inRange: { color: opts.diverging ? [t.divergingNeg, t.divergingMid, t.divergingPos] : t.sequential },
       formatter: (v: number) => (opts.diverging ? v.toFixed(1) : pct(v)),
     },
@@ -111,14 +111,14 @@ export function heatmapOption(
       {
         type: 'heatmap',
         data,
-        itemStyle: { borderColor: t.surface, borderWidth: 2, borderRadius: 4 },
+        itemStyle: { borderColor: t.surface, borderWidth: t.marks.ringWidth, borderRadius: t.marks.barRadius },
         label: {
           show: true,
-          fontSize: 10,
+          fontSize: t.font.xs,
           color: t.text,
           formatter: (p: { value: [number, number, number | string] }) => (typeof p.value[2] === 'number' ? format(p.value[2]) : ''),
         },
-        emphasis: { itemStyle: { borderColor: t.text, borderWidth: 1 } },
+        emphasis: { itemStyle: { borderColor: t.text, borderWidth: t.marks.ruleWidth } },
       },
     ],
   }
@@ -130,13 +130,13 @@ export function hBarsOption(t: ChartTokens, labels: string[], values: number[], 
     grid: { left: 8, right: 56, top: 8, bottom: 8, outerBoundsMode: 'same', outerBoundsContain: 'all' },
     tooltip: { trigger: 'item', formatter: (p: { name: string; value: number }) => `<b>${p.name}</b><br/>${fmt(p.value)}` },
     xAxis: { type: 'value', axisLabel: { formatter: fmt } },
-    yAxis: { type: 'category', data: labels, axisLabel: { fontSize: 11 } },
+    yAxis: { type: 'category', data: labels, axisLabel: { fontSize: t.font.sm } },
     series: [
       {
         type: 'bar',
-        barMaxWidth: 16,
-        data: values.map((v, i) => ({ value: v, itemStyle: { color: colors?.[i] ?? t.series[0], borderRadius: marks.barRadiusH } })),
-        label: { show: true, position: 'right', color: t.textMuted, fontSize: 10, formatter: (p: { value: number }) => fmt(p.value) },
+        barMaxWidth: t.marks.bar.md,
+        data: values.map((v, i) => ({ value: v, itemStyle: { color: colors?.[i] ?? t.series[0], borderRadius: t.marks.barRadiusH } })),
+        label: { show: true, position: 'right', color: t.textMuted, fontSize: t.font.xs, formatter: (p: { value: number }) => fmt(p.value) },
       },
     ],
   }

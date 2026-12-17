@@ -1,5 +1,4 @@
 import { EChart } from '@/components/charts/EChart'
-import { marks } from '@/components/charts/helpers'
 import { Callout } from '@/components/ui/Callout'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { DataTable } from '@/components/ui/DataTable'
@@ -106,12 +105,12 @@ export function RelationshipsTab({ analysis }: { analysis: Analysis }) {
               xAxis: { type: 'category', data: analysis.pca.map((p) => p.component) },
               yAxis: { type: 'value', max: 1, axisLabel: { formatter: (v: number) => fmt.pct(v, 0) } },
               series: [
-                { name: 'Per component', type: 'bar', barMaxWidth: marks.barMaxWidth, itemStyle: { color: t.series[0], borderRadius: marks.barRadiusV }, data: analysis.pca.map((p) => p.explained_var) },
+                { name: 'Per component', type: 'bar', barMaxWidth: t.marks.barMaxWidth, itemStyle: { color: t.series[0], borderRadius: t.marks.barRadiusV }, data: analysis.pca.map((p) => p.explained_var) },
                 {
                   name: 'Cumulative',
                   type: 'line',
-                  symbolSize: marks.symbolSize,
-                  lineStyle: { width: marks.lineWidth, color: t.series[1] },
+                  symbolSize: t.marks.symbolSize,
+                  lineStyle: { width: t.marks.lineWidth, color: t.series[1] },
                   itemStyle: { color: t.series[1] },
                   data: analysis.pca.map((p) => p.cumulative),
                 },

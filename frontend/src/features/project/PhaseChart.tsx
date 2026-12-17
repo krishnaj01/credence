@@ -1,6 +1,6 @@
 import { EChart, type OptionBuilder } from '@/components/charts/EChart'
 import type { ChartTokens } from '@/components/charts/chartTheme'
-import { marks, modelColor, pct, sequentialSteps, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
+import { modelColor, pct, sequentialSteps, tooltipRow, tooltipTitle } from '@/components/charts/helpers'
 import { featureName } from '@/lib/format'
 import type { ProjectData } from './phases'
 
@@ -9,14 +9,14 @@ type Builder = (d: ProjectData) => { title: string; aria: string; option: Option
 const vBars = (t: ChartTokens, labels: string[], values: number[], fmt: (v: number) => string, colors?: string[], min?: number) => ({
   grid: { left: 8, right: 8, top: 24, bottom: 8, outerBoundsMode: 'same', outerBoundsContain: 'all' },
   tooltip: { trigger: 'item', formatter: (p: { name: string; value: number }) => `<b>${p.name}</b><br/>${fmt(p.value)}` },
-  xAxis: { type: 'category', data: labels, axisLabel: { interval: 0, color: t.textMuted, fontSize: 10, rotate: labels.some((l) => l.length > 10) ? 30 : 0 } },
+  xAxis: { type: 'category', data: labels, axisLabel: { interval: 0, color: t.textMuted, fontSize: t.font.xs, rotate: labels.some((l) => l.length > 10) ? 30 : 0 } },
   yAxis: { type: 'value', min, axisLabel: { formatter: fmt } },
   series: [
     {
       type: 'bar',
-      barMaxWidth: marks.barMaxWidth,
-      data: values.map((v, i) => ({ value: v, itemStyle: { color: colors?.[i] ?? t.series[0], borderRadius: marks.barRadiusV } })),
-      label: { show: true, position: 'top', color: t.textMuted, fontSize: 10, formatter: (p: { value: number }) => fmt(p.value) },
+      barMaxWidth: t.marks.barMaxWidth,
+      data: values.map((v, i) => ({ value: v, itemStyle: { color: colors?.[i] ?? t.series[0], borderRadius: t.marks.barRadiusV } })),
+      label: { show: true, position: 'top', color: t.textMuted, fontSize: t.font.xs, formatter: (p: { value: number }) => fmt(p.value) },
     },
   ],
 })
@@ -42,15 +42,15 @@ const BUILDERS: Record<string, Builder> = {
       aria: 'Line chart of per-fold ROC-AUC for three models',
       option: (t) => ({
         legend: { data: models },
-        grid: { left: 8, right: 16, top: 40, bottom: 8, outerBoundsMode: 'same', outerBoundsContain: 'all' },
+        grid: { left: 8, right: 16, top: 64, bottom: 8, outerBoundsMode: 'same', outerBoundsContain: 'all' },
         tooltip: { trigger: 'axis' },
         xAxis: { type: 'category', data: ['Fold 1', 'Fold 2', 'Fold 3', 'Fold 4', 'Fold 5'] },
         yAxis: { type: 'value', min: 0.88, max: 0.96, axisLabel: { formatter: (v: number) => v.toFixed(2) } },
         series: models.map((m) => ({
           name: m,
           type: 'line',
-          symbolSize: marks.symbolSize,
-          lineStyle: { width: marks.lineWidth },
+          symbolSize: t.marks.symbolSize,
+          lineStyle: { width: t.marks.lineWidth },
           itemStyle: { color: modelColor(t, m) },
           data: d.models.fold_auc[m],
         })),
@@ -76,11 +76,11 @@ const BUILDERS: Record<string, Builder> = {
         legend: { data: ['Full', 'Applicant-only'] },
         grid: { left: 8, right: 8, top: 40, bottom: 8, outerBoundsMode: 'same', outerBoundsContain: 'all' },
         tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-        xAxis: { type: 'category', data: names.map((n) => n.replace(' (depth 8)', '')), axisLabel: { interval: 0, fontSize: 10, color: t.textMuted } },
+        xAxis: { type: 'category', data: names.map((n) => n.replace(' (depth 8)', '')), axisLabel: { interval: 0, fontSize: t.font.xs, color: t.textMuted } },
         yAxis: { type: 'value', min: 0.75, axisLabel: { formatter: (v: number) => v.toFixed(2) } },
         series: [
-          { name: 'Full', type: 'bar', barMaxWidth: 18, barGap: '12%', itemStyle: { color: t.series[0], borderRadius: marks.barRadiusV }, data: names.map((n) => get(n, 'full')) },
-          { name: 'Applicant-only', type: 'bar', barMaxWidth: 18, itemStyle: { color: t.series[1], borderRadius: marks.barRadiusV }, data: names.map((n) => get(n, 'applicant_only')) },
+          { name: 'Full', type: 'bar', barMaxWidth: t.marks.bar.lg, barGap: t.marks.barGapTight, itemStyle: { color: t.series[0], borderRadius: t.marks.barRadiusV }, data: names.map((n) => get(n, 'full')) },
+          { name: 'Applicant-only', type: 'bar', barMaxWidth: t.marks.bar.lg, itemStyle: { color: t.series[1], borderRadius: t.marks.barRadiusV }, data: names.map((n) => get(n, 'applicant_only')) },
         ],
       }),
     }
@@ -120,12 +120,12 @@ const BUILDERS: Record<string, Builder> = {
           name: s.label,
           type: 'line',
           showSymbol: false,
-          lineStyle: { width: marks.lineWidth },
+          lineStyle: { width: t.marks.lineWidth },
           itemStyle: { color: s.color(t) },
           data: rows.map((r) => [r.threshold, r[s.key]]),
           markLine:
             i === 0
-              ? { silent: true, symbol: 'none', lineStyle: { color: t.text, type: 'dashed', width: 1 }, label: { formatter: `t = ${th.chosen}`, color: t.textMuted }, data: [{ xAxis: th.chosen }] }
+              ? { silent: true, symbol: 'none', lineStyle: { color: t.text, type: 'dashed', width: t.marks.ruleWidth }, label: { formatter: `t = ${th.chosen}`, color: t.textMuted }, data: [{ xAxis: th.chosen }] }
               : undefined,
         })),
       }),
@@ -140,14 +140,14 @@ const BUILDERS: Record<string, Builder> = {
         grid: { left: 8, right: 40, top: 8, bottom: 8, outerBoundsMode: 'same', outerBoundsContain: 'all' },
         tooltip: { trigger: 'item', formatter: (p: { name: string; value: number }) => `<b>${p.name}</b><br/>${p.value.toFixed(3)}` },
         xAxis: { type: 'value' },
-        yAxis: { type: 'category', data: entries.map(([k]) => featureName(k)), axisLabel: { fontSize: 10, color: t.textMuted } },
+        yAxis: { type: 'category', data: entries.map(([k]) => featureName(k)), axisLabel: { fontSize: t.font.xs, color: t.textMuted } },
         series: [
           {
             type: 'bar',
-            barMaxWidth: 14,
-            itemStyle: { color: t.series[0], borderRadius: marks.barRadiusH },
+            barMaxWidth: t.marks.bar.sm,
+            itemStyle: { color: t.series[0], borderRadius: t.marks.barRadiusH },
             data: entries.map(([, v]) => v),
-            label: { show: true, position: 'right', color: t.textMuted, fontSize: 10, formatter: (p: { value: number }) => p.value.toFixed(2) },
+            label: { show: true, position: 'right', color: t.textMuted, fontSize: t.font.xs, formatter: (p: { value: number }) => p.value.toFixed(2) },
           },
         ],
       }),
@@ -166,8 +166,8 @@ const BUILDERS: Record<string, Builder> = {
         xAxis: { type: 'category', data: metrics.map((m) => names[m]) },
         yAxis: { type: 'value', min: 0.6, max: 1 },
         series: [
-          { name: 'CV (train)', type: 'bar', barMaxWidth: 22, itemStyle: { color: t.series[0], borderRadius: marks.barRadiusV }, data: metrics.map((m) => d.overview.test.final_cv[m]) },
-          { name: 'Test', type: 'bar', barMaxWidth: 22, itemStyle: { color: t.series[2], borderRadius: marks.barRadiusV }, data: metrics.map((m) => d.overview.test.final[m]) },
+          { name: 'CV (train)', type: 'bar', barMaxWidth: t.marks.bar.xl, itemStyle: { color: t.series[0], borderRadius: t.marks.barRadiusV }, data: metrics.map((m) => d.overview.test.final_cv[m]) },
+          { name: 'Test', type: 'bar', barMaxWidth: t.marks.bar.xl, itemStyle: { color: t.series[2], borderRadius: t.marks.barRadiusV }, data: metrics.map((m) => d.overview.test.final[m]) },
         ],
       }),
     }

@@ -1,5 +1,4 @@
 import { EChart } from '@/components/charts/EChart'
-import { marks } from '@/components/charts/helpers'
 import { Callout } from '@/components/ui/Callout'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { DataTable } from '@/components/ui/DataTable'
@@ -60,8 +59,8 @@ export function ExperimentsTab({ models }: { models: Models }) {
                 xAxis: { type: 'category', name: 'max_depth', nameLocation: 'middle', nameGap: 26, data: depth.map((d) => d.name.replace('depth=', '').replace('None', 'full')) },
                 yAxis: { type: 'value', min: 0.8, max: 1 },
                 series: [
-                  { name: 'Train folds', type: 'line', symbolSize: marks.symbolSize, lineStyle: { width: marks.lineWidth }, itemStyle: { color: t.series[1] }, data: depth.map((d) => d.train_roc_auc) },
-                  { name: 'Validation fold', type: 'line', symbolSize: marks.symbolSize, lineStyle: { width: marks.lineWidth }, itemStyle: { color: t.series[0] }, data: depth.map((d) => d.roc_auc) },
+                  { name: 'Train folds', type: 'line', symbolSize: t.marks.symbolSize, lineStyle: { width: t.marks.lineWidth }, itemStyle: { color: t.series[1] }, data: depth.map((d) => d.train_roc_auc) },
+                  { name: 'Validation fold', type: 'line', symbolSize: t.marks.symbolSize, lineStyle: { width: t.marks.lineWidth }, itemStyle: { color: t.series[0] }, data: depth.map((d) => d.roc_auc) },
                 ],
               })}
             />
@@ -78,7 +77,7 @@ export function ExperimentsTab({ models }: { models: Models }) {
                 tooltip: { trigger: 'axis', valueFormatter: (v: number) => v.toFixed(4) },
                 xAxis: { type: 'category', name: 'C', nameLocation: 'middle', nameGap: 26, data: cs.map((c) => c.name.replace('C=', '')) },
                 yAxis: { type: 'value', min: 0.85, max: 0.885, axisLabel: { formatter: (v: number) => v.toFixed(3) } },
-                series: [{ type: 'line', symbolSize: marks.symbolSize, lineStyle: { width: marks.lineWidth }, itemStyle: { color: t.series[0] }, data: cs.map((c) => c.roc_auc) }],
+                series: [{ type: 'line', symbolSize: t.marks.symbolSize, lineStyle: { width: t.marks.lineWidth }, itemStyle: { color: t.series[0] }, data: cs.map((c) => c.roc_auc) }],
               })}
             />
           </CardBody>

@@ -1,6 +1,5 @@
 import { Copy, Scale, SearchX, Trash2 } from 'lucide-react'
 import { EChart } from '@/components/charts/EChart'
-import { marks } from '@/components/charts/helpers'
 import { Callout } from '@/components/ui/Callout'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { DataTable } from '@/components/ui/DataTable'
@@ -63,10 +62,10 @@ export function QualityTab({ analysis, overview }: { analysis: Analysis; overvie
                   series: [
                     {
                       type: 'bar',
-                      barMaxWidth: 18,
-                      itemStyle: { color: t.series[1], borderRadius: marks.barRadiusH },
+                      barMaxWidth: t.marks.bar.lg,
+                      itemStyle: { color: t.series[1], borderRadius: t.marks.barRadiusH },
                       data: steps.map((s) => s.rows_removed),
-                      label: { show: true, position: 'right', color: t.textMuted, fontSize: 11 },
+                      label: { show: true, position: 'right', color: t.textMuted, fontSize: t.font.sm },
                     },
                   ],
                 }
