@@ -21,6 +21,64 @@
   --topbar-height: 64px;
   --content-max: 1320px;
 
+  /* Type scale (extends Tailwind's defaults; exposed as text-2xs, text-caption, ... in globals.css) */
+  --font-size-2xs: 10px;
+  --font-size-caption: 11px;
+  --font-size-code: 12.5px;
+  --font-size-body-sm: 13px;
+  --font-size-title: 15px;
+  --font-size-stat: 28px;
+  --font-size-page-title: 2.5rem;
+  --line-height-display: 1.05;
+  --line-height-heading: 1.1;
+  --letter-spacing-eyebrow: 0.14em;
+  --letter-spacing-overline: 0.16em;
+  --radius-2xs: 4px;
+  --swatch-border-width: 1.5px;
+
+  /* Page layout grids (exposed as grid-toc, grid-form, ... in globals.css) */
+  --toc-width: 200px;
+  --form-min-width: 320px;
+  --form-width: 400px;
+  --aside-width: 380px;
+  --aside-width-sm: 240px;
+  --gauge-min-width: 240px;
+  --split-major: 1.4fr;
+  --hero-glow-width: 42rem;
+
+  /* Chart typography and mark geometry, in px (read by components/charts/chartTheme.ts) */
+  --chart-font-xs: 10;
+  --chart-font-sm: 11;
+  --chart-font-md: 12;
+  --chart-font-display: 30;
+  --chart-line-width: 2;
+  --chart-rule-width: 1;
+  --chart-ring-width: 2;
+  --chart-symbol-size: 8;
+  --chart-dot-size: 5;
+  --chart-dot-size-dense: 4;
+  --chart-bar-radius: 4;
+  --chart-bar-xs: 10;
+  --chart-bar-sm: 14;
+  --chart-bar-md: 16;
+  --chart-bar-lg: 18;
+  --chart-bar-xl: 22;
+  --chart-bar-max: 26;
+  --chart-bar-width: 58%;
+  --chart-bar-gap: 30%;
+  --chart-bar-gap-tight: 15%;
+  --chart-gauge-width: 14;
+  --chart-gauge-pointer-width: 5;
+  --chart-gauge-anchor: 12;
+  --chart-gauge-anchor-ring: 3;
+  --chart-gauge-tick: 5;
+  --chart-gauge-label-distance: 20;
+  --chart-label-width: 220;
+  --chart-legend-swatch: 10;
+  --chart-legend-gap: 14;
+  --chart-font-weight-bold: 700;
+  --chart-colorbar-length: 140;
+
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 150ms;

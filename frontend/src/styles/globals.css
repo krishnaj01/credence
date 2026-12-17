@@ -42,6 +42,19 @@
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
   --radius-xl: var(--radius-xl);
+  --radius-2xs: var(--radius-2xs);
+
+  --text-2xs: var(--font-size-2xs);
+  --text-caption: var(--font-size-caption);
+  --text-code: var(--font-size-code);
+  --text-body-sm: var(--font-size-body-sm);
+  --text-title: var(--font-size-title);
+  --text-stat: var(--font-size-stat);
+  --text-page-title: var(--font-size-page-title);
+  --leading-display: var(--line-height-display);
+  --leading-heading: var(--line-height-heading);
+  --tracking-eyebrow: var(--letter-spacing-eyebrow);
+  --tracking-overline: var(--letter-spacing-overline);
 
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
@@ -139,6 +152,52 @@
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
 }
 
+/* Small uppercase label above a title (cards, sections, form groups); colour is set per use */
+@utility eyebrow {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+}
+
+/* Named page layouts: column templates live here, components only pick one */
+@utility grid-toc {
+  grid-template-columns: var(--toc-width) minmax(0, 1fr);
+}
+@utility grid-form {
+  grid-template-columns: minmax(var(--form-min-width), var(--form-width)) minmax(0, 1fr);
+}
+@utility grid-aside {
+  grid-template-columns: minmax(0, 1fr) var(--aside-width);
+}
+@utility grid-aside-sm {
+  grid-template-columns: minmax(0, 1fr) var(--aside-width-sm);
+}
+@utility grid-major-minor {
+  grid-template-columns: minmax(0, var(--split-major)) minmax(0, 1fr);
+}
+@utility grid-minor-major {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--split-major));
+}
+@utility grid-gauge {
+  grid-template-columns: minmax(var(--gauge-min-width), 1fr) minmax(0, var(--split-major));
+}
+@utility grid-matrix {
+  grid-template-columns: auto 1fr 1fr;
+}
+@utility w-hero-glow {
+  width: var(--hero-glow-width);
+}
+
+/* Model colour toggle: colour comes in as --swatch (data-driven), filled when data-on is set */
+@utility swatch-toggle {
+  border: var(--swatch-border-width) solid var(--swatch);
+  background: transparent;
+  &[data-on] {
+    background: var(--swatch);
+  }
+}
+
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -151,6 +210,34 @@
 
 /* Range slider: filled track up to --range-fill (set inline as a percentage), themed thumb */
 @layer components {
+  /* ECharts tooltips are DOM nodes, so they use these classes; the swatch colour comes in as --swatch */
+  .chart-tooltip-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .chart-tooltip-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 160px;
+  }
+  .chart-tooltip-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chart-tooltip-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--swatch);
+  }
+  .chart-tooltip-value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
   /* Text / number inputs and selects */
   .field {
     width: 100%;
