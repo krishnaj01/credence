@@ -10,6 +10,11 @@ __pycache__/
 # Model artifacts
 *.pkl
 *.joblib
+# The backend ships its own copy of the trained model so backend/ deploys on its own
+!backend/artifacts/*.pkl
 
 # CatBoost training logs
 catboost_info/
+
+# Cached notebook state for the results export
+.cache/
