@@ -59,7 +59,7 @@ function Timeline({ data, hash }: { data: Parameters<typeof PhaseChart>[0]['data
               <div className="grid lg:grid-cols-2">
                 <div className="space-y-5 p-6 sm:p-7">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-10 place-items-center rounded-sm gradient-accent font-mono text-sm font-bold text-white shadow-md">
+                    <span className="grid size-10 place-items-center rounded-sm gradient-accent font-mono text-sm font-bold text-on-accent shadow-md">
                       {phase.number}
                     </span>
                     <div>

@@ -28,6 +28,7 @@
   --color-accent-2: var(--accent-2);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ring: var(--accent-ring);
+  --color-on-accent: var(--on-accent);
 
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);

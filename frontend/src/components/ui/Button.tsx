@@ -8,7 +8,7 @@ type Size = 'sm' | 'md' | 'lg'
 const base =
   'inline-flex items-center justify-center gap-2 rounded-sm font-semibold whitespace-nowrap transition-all duration-200 ease-out disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-accent-ring'
 const variants: Record<Variant, string> = {
-  primary: 'gradient-accent text-white shadow-md hover:brightness-110 hover:-translate-y-px',
+  primary: 'gradient-accent text-on-accent shadow-md hover:brightness-110 hover:-translate-y-px',
   secondary: 'border border-border-strong bg-surface text-text hover:bg-surface-2',
   ghost: 'text-muted hover:bg-surface-2 hover:text-text',
 }

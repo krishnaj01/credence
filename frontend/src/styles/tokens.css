@@ -33,24 +33,26 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg: #f6f7fb;
-  --bg-elevated: #fbfcfe;
+  --bg: #f4f7f6;
+  --bg-elevated: #f9fbfa;
   --surface: #ffffff;
-  --surface-2: #f2f4f9;
-  --surface-3: #e9edf5;
-  --border: rgb(15 23 42 / 0.08);
-  --border-strong: rgb(15 23 42 / 0.16);
+  --surface-2: #f0f4f2;
+  --surface-3: #e5ece9;
+  --border: rgb(8 32 26 / 0.08);
+  --border-strong: rgb(8 32 26 / 0.16);
 
-  --text: #0e1526;
-  --text-muted: #4a5568;
-  --text-faint: #8590a6;
+  --text: #0a1a16;
+  --text-muted: #45564f;
+  --text-faint: #7f918a;
   --text-inverse: #ffffff;
 
-  --accent: #3f5ff0;
-  --accent-hover: #3350d8;
-  --accent-2: #7c5cf0;
-  --accent-soft: rgb(63 95 240 / 0.09);
-  --accent-ring: rgb(63 95 240 / 0.35);
+  /* Emerald -> teal. Light-mode steps are dark enough for 4.5:1 text on white */
+  --accent: #047857;
+  --accent-hover: #065f46;
+  --accent-2: #0e7490;
+  --accent-soft: rgb(4 120 87 / 0.09);
+  --accent-ring: rgb(4 120 87 / 0.35);
+  --on-accent: #ffffff;
 
   --good: #0a8a20;
   --good-soft: rgb(10 172 35 / 0.1);
@@ -59,16 +61,17 @@
   --bad: #c62f30;
   --bad-soft: rgb(220 60 61 / 0.1);
 
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
-  --shadow-md: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.14);
-  --shadow-lg: 0 2px 4px rgb(15 23 42 / 0.04), 0 24px 48px -24px rgb(15 23 42 / 0.22);
-  --glow: radial-gradient(60% 60% at 50% 0%, rgb(63 95 240 / 0.14), transparent 70%);
-  --grid-line: rgb(15 23 42 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(8 32 26 / 0.05);
+  --shadow-md: 0 1px 2px rgb(8 32 26 / 0.04), 0 8px 24px -12px rgb(8 32 26 / 0.14);
+  --shadow-lg: 0 2px 4px rgb(8 32 26 / 0.04), 0 24px 48px -24px rgb(8 32 26 / 0.22);
+  --glow: radial-gradient(60% 60% at 50% 0%, rgb(16 185 129 / 0.14), transparent 70%);
+  --grid-line: rgb(8 32 26 / 0.05);
 
-  /* Charts: categorical slots in fixed order (validated: dataviz palette, light) */
-  --chart-1: #257de0;
+  /* Charts: categorical slots in fixed order, teal first to match the accent
+     (validated: adjacent CVD dE >= 12.6, normal-vision >= 20.5; contrast WARNs relieved by legends, tooltips and tables) */
+  --chart-1: #00b894;
   --chart-2: #f47230;
-  --chart-3: #00b894;
+  --chart-3: #257de0;
   --chart-4: #f2a600;
   --chart-5: #ee7fac;
   --chart-6: #008a17;
@@ -80,15 +83,15 @@
   --chart-grid: #ececec;
   --chart-axis: #c2c2c2;
   --chart-neutral: #b4b9c4;
-  /* Sequential (blue) and diverging (blue <-> red, grey midpoint) */
-  --seq-1: #cce3fd;
-  --seq-2: #9dc8f7;
-  --seq-3: #6aabf1;
-  --seq-4: #338ced;
-  --seq-5: #2370cd;
-  --seq-6: #1757ac;
-  --seq-7: #0e3d7e;
-  --div-neg: #1b64be;
+  /* Sequential (emerald, light -> dark) and diverging (teal <-> red, grey midpoint) */
+  --seq-1: #d1f5e8;
+  --seq-2: #a4e8d0;
+  --seq-3: #6cd4b1;
+  --seq-4: #2fb88e;
+  --seq-5: #129673;
+  --seq-6: #0b765b;
+  --seq-7: #075443;
+  --div-neg: #0b7f91;
   --div-mid: #efefef;
   --div-pos: #c62f30;
   /* Status (reserved; always paired with an icon or label) */
@@ -102,24 +105,25 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #080b14;
-  --bg-elevated: #0c101c;
-  --surface: #111624;
-  --surface-2: #161c2e;
-  --surface-3: #1d2539;
+  --bg: #060a09;
+  --bg-elevated: #0a0f0e;
+  --surface: #0f1715;
+  --surface-2: #141e1b;
+  --surface-3: #1b2824;
   --border: rgb(255 255 255 / 0.07);
   --border-strong: rgb(255 255 255 / 0.14);
 
-  --text: #e8ebf4;
-  --text-muted: #9ba4bb;
-  --text-faint: #69728a;
-  --text-inverse: #0b0f19;
+  --text: #e6f0ec;
+  --text-muted: #97aaa3;
+  --text-faint: #64776f;
+  --text-inverse: #06110d;
 
-  --accent: #6d8bff;
-  --accent-hover: #8aa2ff;
-  --accent-2: #a38bfa;
-  --accent-soft: rgb(109 139 255 / 0.12);
-  --accent-ring: rgb(109 139 255 / 0.45);
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-2: #2dd4bf;
+  --accent-soft: rgb(52 211 153 / 0.12);
+  --accent-ring: rgb(52 211 153 / 0.45);
+  --on-accent: #03140e;
 
   --good: #53c556;
   --good-soft: rgb(83 197 86 / 0.12);
@@ -131,33 +135,33 @@
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 30px -14px rgb(0 0 0 / 0.6);
   --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.35), 0 30px 60px -30px rgb(0 0 0 / 0.75);
-  --glow: radial-gradient(60% 60% at 50% 0%, rgb(109 139 255 / 0.18), transparent 70%);
+  --glow: radial-gradient(60% 60% at 50% 0%, rgb(52 211 153 / 0.16), transparent 70%);
   --grid-line: rgb(255 255 255 / 0.035);
 
-  /* Charts: same hues stepped for the dark surface (validated against #111624) */
-  --chart-1: #338ced;
+  /* Charts: same hues stepped for the dark surface (validated against #0f1715: all checks pass) */
+  --chart-1: #00a888;
   --chart-2: #e76624;
-  --chart-3: #00a888;
+  --chart-3: #338ced;
   --chart-4: #d28e05;
   --chart-5: #e24d8b;
   --chart-6: #0aac23;
   --chart-7: #9887ef;
   --chart-8: #eb6263;
-  --chart-surface: #111624;
-  --chart-text: #efefef;
-  --chart-text-muted: #9c9c9c;
-  --chart-grid: #232a3b;
-  --chart-axis: #3b4459;
-  --chart-neutral: #4a5368;
-  --seq-1: #16294a;
-  --seq-2: #0f4a96;
-  --seq-3: #1b64be;
-  --seq-4: #257de0;
-  --seq-5: #519ced;
-  --seq-6: #84b9f3;
-  --seq-7: #cce3fd;
-  --div-neg: #519ced;
-  --div-mid: #2a3142;
+  --chart-surface: #0f1715;
+  --chart-text: #eef3f1;
+  --chart-text-muted: #9aa5a1;
+  --chart-grid: #1f2b28;
+  --chart-axis: #34443f;
+  --chart-neutral: #4a5a55;
+  --seq-1: #0f2a23;
+  --seq-2: #0d4a3c;
+  --seq-3: #0f6b55;
+  --seq-4: #13906f;
+  --seq-5: #34b88f;
+  --seq-6: #7dd8b9;
+  --seq-7: #c8f1e3;
+  --div-neg: #2dbfb0;
+  --div-mid: #26332f;
   --div-pos: #eb6263;
   --status-good: #0aac23;
   --status-warning: #fbb315;

@@ -59,7 +59,7 @@ export function Sidebar() {
                           <span
                             className={cn(
                               'grid size-8 shrink-0 place-items-center rounded-xs border transition-colors',
-                              isActive ? 'gradient-accent border-transparent text-white shadow-sm' : 'border-border bg-surface text-muted group-hover:text-text',
+                              isActive ? 'gradient-accent border-transparent text-on-accent shadow-sm' : 'border-border bg-surface text-muted group-hover:text-text',
                             )}
                           >
                             <Icon className="size-4" aria-hidden />

@@ -33,7 +33,7 @@ export function ModelPicker({ models, selected, onChange }: ModelPickerProps) {
             )}
           >
             <span className="grid size-3.5 place-items-center rounded-[4px]" style={{ background: on ? modelColor(tokens, m) : 'transparent', border: `1.5px solid ${modelColor(tokens, m)}` }}>
-              {on && <Check className="size-2.5 text-white" strokeWidth={3} />}
+              {on && <Check className="size-2.5 text-surface" strokeWidth={3} />}
             </span>
             {m}
           </button>
