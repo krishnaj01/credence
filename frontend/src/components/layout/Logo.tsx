@@ -11,8 +11,8 @@ export function Logo() {
         </svg>
       </span>
       <span className="leading-tight">
-        <span className="block text-[15px] font-bold tracking-tight text-text">{site.name}</span>
-        <span className="block text-[10px] font-medium text-faint">{site.tagline}</span>
+        <span className="block text-title font-bold tracking-tight text-text">{site.name}</span>
+        <span className="block text-2xs font-medium text-faint">{site.tagline}</span>
       </span>
     </Link>
   )

@@ -62,10 +62,10 @@ export function NumberField({
           {label}
         </label>
         {allowUnknown && (
-          <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-muted select-none">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 text-caption text-muted select-none">
             <input
               type="checkbox"
-              className="size-3.5 accent-[var(--accent)]"
+              className="size-3.5 accent-accent"
               checked={unknown}
               onChange={(e) => onChange(e.target.checked ? null : Number(text) || Math.round((sliderMin + sliderMax) / 2))}
             />
@@ -106,7 +106,7 @@ export function NumberField({
         onChange={(e) => onChange(Number(e.target.value))}
       />
       {(error || hint) && (
-        <p id={`${id}-help`} className={cn('text-[11px]', error ? 'text-bad' : 'text-faint')}>
+        <p id={`${id}-help`} className={cn('text-caption', error ? 'text-bad' : 'text-faint')}>
           {error ?? hint}
         </p>
       )}

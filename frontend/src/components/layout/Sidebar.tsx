@@ -40,7 +40,7 @@ export function Sidebar() {
         <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
           {navigation.map((group) => (
             <div key={group.title}>
-              <p className="mb-2 px-3 text-[10px] font-semibold tracking-[0.16em] text-faint uppercase">{group.title}</p>
+              <p className="mb-2 px-3 text-2xs font-semibold tracking-overline text-faint uppercase">{group.title}</p>
               <ul className="space-y-0.5">
                 {group.items.map(({ to, label, icon: Icon, description }) => (
                   <li key={to}>
@@ -65,8 +65,8 @@ export function Sidebar() {
                             <Icon className="size-4" aria-hidden />
                           </span>
                           <span className="min-w-0">
-                            <span className="block text-[13px] font-semibold">{label}</span>
-                            <span className="block truncate text-[11px] text-faint">{description}</span>
+                            <span className="block text-body-sm font-semibold">{label}</span>
+                            <span className="block truncate text-caption text-faint">{description}</span>
                           </span>
                         </>
                       )}
@@ -80,7 +80,7 @@ export function Sidebar() {
 
         <div className="m-3 rounded-md border border-border bg-surface p-4">
           <p className="text-xs font-semibold text-text">Built from one notebook</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-muted">
+          <p className="mt-1 text-caption leading-relaxed text-muted">
             Every number and chart is exported from <code className="text-accent">{site.repoNotebook}</code>.
           </p>
         </div>

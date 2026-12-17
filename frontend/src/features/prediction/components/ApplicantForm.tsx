@@ -21,7 +21,7 @@ const INTENT_LABEL: Record<string, string> = {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset className="space-y-5">
-      <legend className="mb-4 text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">{title}</legend>
+      <legend className="mb-4 eyebrow text-accent">{title}</legend>
       {children}
     </fieldset>
   )
@@ -32,7 +32,7 @@ function GradeNote({ grade, schema }: { grade: string; schema: Schema }) {
   const g = schema.grade_profile[grade]
   if (!g) return null
   return (
-    <div className="space-y-1 rounded-sm border border-border bg-surface-2/50 px-3 py-2 text-[11px] leading-relaxed text-muted">
+    <div className="space-y-1 rounded-sm border border-border bg-surface-2/50 px-3 py-2 text-caption leading-relaxed text-muted">
       <p>
         The lender&apos;s own risk rating, from <strong className="text-text">A</strong> (lowest risk, cheapest rate) to{' '}
         <strong className="text-text">G</strong> (highest risk).

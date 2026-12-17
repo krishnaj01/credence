@@ -32,7 +32,7 @@ function Timeline({ data, hash }: { data: Parameters<typeof PhaseChart>[0]['data
   }, [hash])
 
   return (
-    <div className="grid gap-10 xl:grid-cols-[200px_minmax(0,1fr)]">
+    <div className="grid gap-10 xl:grid-toc">
       <nav aria-label="Phases" className="hidden xl:block">
         <ol className="sticky top-24 space-y-1 border-l border-border">
           {PHASES.map((p) => (
@@ -40,11 +40,11 @@ function Timeline({ data, hash }: { data: Parameters<typeof PhaseChart>[0]['data
               <a
                 href={`#${p.id}`}
                 className={cn(
-                  '-ml-px block border-l-2 py-1.5 pl-4 text-[13px] transition-colors',
+                  '-ml-px block border-l-2 py-1.5 pl-4 text-body-sm transition-colors',
                   hash === `#${p.id}` ? 'border-accent font-semibold text-text' : 'border-transparent text-muted hover:text-text',
                 )}
               >
-                <span className="mr-2 font-mono text-[11px] text-faint">{p.number}</span>
+                <span className="mr-2 font-mono text-caption text-faint">{p.number}</span>
                 {p.title}
               </a>
             </li>
@@ -63,14 +63,14 @@ function Timeline({ data, hash }: { data: Parameters<typeof PhaseChart>[0]['data
                       {phase.number}
                     </span>
                     <div>
-                      <p className="text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">Phase {phase.number}</p>
+                      <p className="eyebrow text-faint">Phase {phase.number}</p>
                       <h2 className="text-lg font-bold tracking-tight text-text">{phase.title}</h2>
                     </div>
                   </div>
                   <p className="text-sm leading-relaxed text-muted">{phase.why}</p>
                   <ul className="space-y-2">
                     {phase.steps.map((s) => (
-                      <li key={s} className="flex gap-2.5 text-[13px] leading-relaxed text-text">
+                      <li key={s} className="flex gap-2.5 text-body-sm leading-relaxed text-text">
                         <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                         {s}
                       </li>
@@ -80,12 +80,12 @@ function Timeline({ data, hash }: { data: Parameters<typeof PhaseChart>[0]['data
                 <div className="space-y-5 border-t border-border bg-surface-2/40 p-6 sm:p-7 lg:border-t-0 lg:border-l">
                   <PhaseChart phaseId={phase.id} data={data} />
                   <div className="space-y-2">
-                    <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-good uppercase">
+                    <p className="flex items-center gap-1.5 eyebrow text-good">
                       <Lightbulb className="size-3.5" aria-hidden /> What I found
                     </p>
                     <ul className="space-y-1.5">
                       {phase.findings(data).map((f) => (
-                        <li key={f} className="text-[13px] leading-relaxed text-muted before:mr-2 before:text-faint before:content-['—']">
+                        <li key={f} className="text-body-sm leading-relaxed text-muted before:mr-2 before:text-faint before:content-['—']">
                           {f}
                         </li>
                       ))}

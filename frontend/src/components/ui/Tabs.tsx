@@ -47,7 +47,7 @@ export function Segmented<T extends string>({ items, value, onChange, size = 'md
             onClick={() => onChange(item.value)}
             className={cn(
               'rounded-xs font-semibold whitespace-nowrap transition-all duration-200',
-              size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-[13px]',
+              size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-body-sm',
               active ? 'bg-surface text-text shadow-sm' : 'text-muted hover:text-text',
             )}
           >

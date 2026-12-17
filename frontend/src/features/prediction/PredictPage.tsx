@@ -75,7 +75,7 @@ function Predictor({ schema, ageAucCost }: { schema: Schema; ageAucCost: number 
   const p = prediction.data
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(320px,400px)_1fr]">
+    <div className="grid items-start gap-6 lg:grid-form">
       <ApplicantForm schema={schema} errors={errors} />
 
       <div className="min-w-0 space-y-6">
@@ -91,7 +91,7 @@ function Predictor({ schema, ageAucCost }: { schema: Schema; ageAucCost: number 
             ) : !p ? (
               <Skeleton className="h-56" />
             ) : (
-              <div className="grid items-center gap-6 md:grid-cols-[minmax(240px,1fr)_1.2fr]">
+              <div className="grid items-center gap-6 md:grid-gauge">
                 <RiskGauge probability={p.probability} threshold={p.threshold} />
                 <div className="space-y-4" aria-live="polite">
                   <div

@@ -19,13 +19,13 @@ export function ConfusionMatrix({ TN, FP, FN, TP, className }: ConfusionMatrixPr
     { label: 'Defaulted · declined', short: 'TP', value: TP, ok: true },
   ]
   return (
-    <div className={cn('grid grid-cols-[auto_1fr_1fr] gap-2 text-sm', className)} role="table" aria-label="Confusion matrix">
+    <div className={cn('grid grid-matrix gap-2 text-sm', className)} role="table" aria-label="Confusion matrix">
       <span />
-      <span className="text-center text-[11px] font-semibold tracking-wide text-muted uppercase" role="columnheader">Approved</span>
-      <span className="text-center text-[11px] font-semibold tracking-wide text-muted uppercase" role="columnheader">Declined</span>
+      <span className="text-center text-caption font-semibold tracking-wide text-muted uppercase" role="columnheader">Approved</span>
+      <span className="text-center text-caption font-semibold tracking-wide text-muted uppercase" role="columnheader">Declined</span>
       {[0, 1].map((row) => (
         <div key={row} className="contents" role="row">
-          <span className="self-center pr-2 text-[11px] font-semibold tracking-wide text-muted uppercase" role="rowheader">
+          <span className="self-center pr-2 text-caption font-semibold tracking-wide text-muted uppercase" role="rowheader">
             {row === 0 ? 'Repaid' : 'Defaulted'}
           </span>
           {cells.slice(row * 2, row * 2 + 2).map((c) => (
@@ -38,9 +38,9 @@ export function ConfusionMatrix({ TN, FP, FN, TP, className }: ConfusionMatrixPr
                 c.ok ? 'border-good/25 bg-good-soft' : 'border-bad/25 bg-bad-soft',
               )}
             >
-              <p className={cn('text-[11px] font-semibold', c.ok ? 'text-good' : 'text-bad')}>{c.short}</p>
+              <p className={cn('text-caption font-semibold', c.ok ? 'text-good' : 'text-bad')}>{c.short}</p>
               <p className="text-xl font-bold text-text tabular">{fmt.int(c.value)}</p>
-              <p className="text-[11px] text-muted tabular">{fmt.pct(c.value / total)}</p>
+              <p className="text-caption text-muted tabular">{fmt.pct(c.value / total)}</p>
             </div>
           ))}
         </div>

@@ -20,11 +20,11 @@ export default function HomePage() {
           <div className="space-y-14">
             {/* Hero */}
             <section className="relative animate-fade-up pt-4">
-              <div className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-72 w-[42rem] -translate-x-1/2 glow-bg blur-2xl" aria-hidden />
+              <div className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-72 w-hero-glow -translate-x-1/2 glow-bg blur-2xl" aria-hidden />
               <Badge tone="accent" className="mb-5">
                 <Sparkles className="size-3" /> Classical ML · 9-phase notebook · live API
               </Badge>
-              <h1 className="max-w-4xl text-4xl leading-[1.05] font-extrabold tracking-tight text-text sm:text-6xl">
+              <h1 className="max-w-4xl text-4xl leading-display font-extrabold tracking-tight text-text sm:text-6xl">
                 Predicting loan default, <span className="gradient-text">end to end</span>
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
@@ -99,7 +99,7 @@ export default function HomePage() {
             <section>
               <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">The journey</p>
+                  <p className="text-xs font-semibold tracking-overline text-accent uppercase">The journey</p>
                   <h2 className="mt-2 text-2xl font-bold tracking-tight text-text">Nine phases, one notebook</h2>
                 </div>
                 <Link to="/project" className="text-sm font-semibold text-accent hover:underline">

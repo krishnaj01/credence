@@ -12,9 +12,9 @@ export function PageHeader({ eyebrow, title, description, actions }: PageHeaderP
     <header className="relative mb-8 animate-fade-up">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-3xl space-y-3">
-          <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">{eyebrow}</p>
-          <h1 className="text-3xl font-bold tracking-tight text-text sm:text-[2.5rem] sm:leading-[1.1]">{title}</h1>
-          <p className="text-[15px] leading-relaxed text-muted">{description}</p>
+          <p className="text-xs font-semibold tracking-overline text-accent uppercase">{eyebrow}</p>
+          <h1 className="text-3xl font-bold tracking-tight text-text sm:text-page-title sm:leading-heading">{title}</h1>
+          <p className="text-title leading-relaxed text-muted">{description}</p>
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
       </div>

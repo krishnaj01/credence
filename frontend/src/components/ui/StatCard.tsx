@@ -23,7 +23,7 @@ export function StatCard({ label, value, sub, icon: Icon, className }: StatCardP
           </span>
         )}
       </div>
-      <p className="relative mt-3 text-[28px] leading-none font-bold tracking-tight text-text">{value}</p>
+      <p className="relative mt-3 text-stat leading-none font-bold tracking-tight text-text">{value}</p>
       {sub && <p className="relative mt-2 text-xs leading-relaxed text-muted">{sub}</p>}
     </Card>
   )

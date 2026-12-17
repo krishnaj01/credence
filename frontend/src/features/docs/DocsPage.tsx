@@ -66,7 +66,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
           <span className="text-faint opacity-0 transition-opacity group-hover:opacity-100">#</span>
         </a>
       </h2>
-      <div className="space-y-4 text-sm leading-relaxed text-muted [&_:not(pre)>code]:rounded-xs [&_:not(pre)>code]:bg-surface-2 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[12.5px] [&_:not(pre)>code]:text-text [&_strong]:text-text">
+      <div className="space-y-4 text-sm leading-relaxed text-muted [&_:not(pre)>code]:rounded-xs [&_:not(pre)>code]:bg-surface-2 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-code [&_:not(pre)>code]:text-text [&_strong]:text-text">
         {children}
       </div>
     </section>
@@ -78,7 +78,7 @@ function Docs({ overview }: { overview: Overview }) {
   const card = overview.model_card
 
   return (
-    <div className="grid gap-10 xl:grid-cols-[200px_minmax(0,1fr)]">
+    <div className="grid gap-10 xl:grid-toc">
       <nav aria-label="Documentation sections" className="hidden xl:block">
         <ol className="sticky top-24 space-y-1 border-l border-border">
           {SECTIONS.map((s) => (
@@ -86,7 +86,7 @@ function Docs({ overview }: { overview: Overview }) {
               <a
                 href={`#${s.id}`}
                 className={cn(
-                  '-ml-px block border-l-2 py-1.5 pl-4 text-[13px] transition-colors',
+                  '-ml-px block border-l-2 py-1.5 pl-4 text-body-sm transition-colors',
                   active === s.id ? 'border-accent font-semibold text-text' : 'border-transparent text-muted hover:text-text',
                 )}
               >
@@ -122,7 +122,7 @@ function Docs({ overview }: { overview: Overview }) {
                 { k: 'Decision threshold', v: String(overview.threshold) },
               ].map((x) => (
                 <div key={x.k} className="rounded-md border border-border bg-surface-2/50 px-4 py-3">
-                  <p className="text-[11px] text-muted">{x.k}</p>
+                  <p className="text-caption text-muted">{x.k}</p>
                   <p className="font-semibold text-text tabular">{x.v}</p>
                 </div>
               ))}
@@ -275,7 +275,7 @@ python backend/scripts/export_notebook_results.py --cache   # reuse the cached r
                   sortable: false,
                   render: (r) => <Badge tone={r.method === 'GET' ? 'good' : 'accent'}>{r.method}</Badge>,
                 },
-                { key: 'path', header: 'Path', sortable: false, render: (r) => <span className="font-mono text-[12.5px]">{r.path}</span> },
+                { key: 'path', header: 'Path', sortable: false, render: (r) => <span className="font-mono text-code">{r.path}</span> },
                 { key: 'desc', header: 'Description', sortable: false },
               ]}
             />
@@ -316,7 +316,7 @@ python backend/scripts/export_notebook_results.py --cache   # reuse the cached r
               dense
               caption="Prediction response fields"
               columns={[
-                { key: 'field', header: 'Field', sortable: false, render: (r) => <span className="font-mono text-[12.5px]">{r.field}</span> },
+                { key: 'field', header: 'Field', sortable: false, render: (r) => <span className="font-mono text-code">{r.field}</span> },
                 { key: 'desc', header: 'Meaning', sortable: false, render: (r) => <span className="whitespace-normal">{r.desc}</span> },
               ]}
             />
@@ -336,7 +336,7 @@ python backend/scripts/export_notebook_results.py --cache   # reuse the cached r
               dense
               caption="Environment variables"
               columns={[
-                { key: 'name', header: 'Variable', sortable: false, render: (r) => <span className="font-mono text-[12.5px]">{r.name}</span> },
+                { key: 'name', header: 'Variable', sortable: false, render: (r) => <span className="font-mono text-code">{r.name}</span> },
                 { key: 'where', header: 'Used by', sortable: false },
                 { key: 'desc', header: 'Purpose', sortable: false, render: (r) => <span className="whitespace-normal">{r.desc}</span> },
               ]}
@@ -401,7 +401,7 @@ function ModelCardView({ card }: { card: ModelCard }) {
           { k: 'Test rows', v: fmt.int(card.training_data.test_rows) },
         ].map((x) => (
           <div key={x.k} className="rounded-md border border-border bg-surface-2/50 px-4 py-3">
-            <p className="text-[11px] text-muted">{x.k}</p>
+            <p className="text-caption text-muted">{x.k}</p>
             <p className="font-semibold text-text tabular">{x.v}</p>
           </div>
         ))}
@@ -434,7 +434,7 @@ function ModelCardView({ card }: { card: ModelCard }) {
         </div>
         <div>
           <p className="mb-2 font-semibold text-text">Hyperparameters</p>
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-[12px]">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-xs">
             {Object.entries(card.hyperparameters).map(([k, v]) => (
               <div key={k} className="flex justify-between gap-2">
                 <dt className="text-muted">{k}</dt>

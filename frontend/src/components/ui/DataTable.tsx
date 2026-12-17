@@ -56,7 +56,7 @@ export function DataTable<T>({ rows, columns, rowKey, initialSort, highlight, de
                   scope="col"
                   aria-sort={active ? (sort!.desc ? 'descending' : 'ascending') : undefined}
                   className={cn(
-                    'border-b border-border px-3 py-2.5 text-[11px] font-semibold tracking-wide whitespace-nowrap text-muted uppercase',
+                    'border-b border-border px-3 py-2.5 text-caption font-semibold tracking-wide whitespace-nowrap text-muted uppercase',
                     col.align === 'right' ? 'text-right' : 'text-left',
                   )}
                 >

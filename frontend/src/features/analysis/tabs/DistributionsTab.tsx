@@ -37,7 +37,7 @@ export function DistributionsTab({ analysis }: { analysis: Analysis }) {
           />
         }
       />
-      <CardBody className="grid gap-6 lg:grid-cols-[1fr_240px]">
+      <CardBody className="grid gap-6 lg:grid-aside-sm">
         <EChart height={340} ariaLabel={`Density of ${featureName(feature)} for repaid and defaulted loans`} deps={[feature]} option={(t) => distributionOption(t, analysis, feature)} />
         <div className="space-y-4">
           <dl className="grid grid-cols-2 gap-3 text-sm">
@@ -50,7 +50,7 @@ export function DistributionsTab({ analysis }: { analysis: Analysis }) {
               ['Max', stats.max],
             ].map(([k, v]) => (
               <div key={k as string} className="rounded-sm border border-border bg-surface-2/50 p-2.5">
-                <dt className="text-[11px] text-muted">{k}</dt>
+                <dt className="text-caption text-muted">{k}</dt>
                 <dd className="font-semibold text-text tabular">{fmt.compact(v as number)}</dd>
               </div>
             ))}

@@ -32,7 +32,7 @@ export function ModelPicker({ models, selected, onChange }: ModelPickerProps) {
               on ? 'border-border-strong bg-surface text-text shadow-sm' : 'border-border text-faint hover:text-muted',
             )}
           >
-            <span className="grid size-3.5 place-items-center rounded-[4px]" style={{ background: on ? modelColor(tokens, m) : 'transparent', border: `1.5px solid ${modelColor(tokens, m)}` }}>
+            <span className="swatch-toggle grid size-3.5 place-items-center rounded-2xs" data-on={on || undefined} style={{ ['--swatch' as string]: modelColor(tokens, m) }}>
               {on && <Check className="size-2.5 text-surface" strokeWidth={3} />}
             </span>
             {m}
