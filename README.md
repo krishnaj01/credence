@@ -71,6 +71,11 @@ Only load pickle files you trust.
 
 A React + FastAPI app (**Credence**) presents the whole project: an overview, the nine phases, the data analysis, the model comparison, live predictions with SHAP explanations, and documentation. Every number and chart comes from the notebook.
 
+<p align="center">
+  <img src="docs/images/web-app-overview.png" alt="Credence overview page: headline results and model comparison" width="49%" />
+  <img src="docs/images/web-app-predict.png" alt="Credence predict page: applicant form, risk gauge and SHAP reasons for the decision" width="49%" />
+</p>
+
 Requirements: Python 3.12 and Node 20.19+ (or 22.12+). Run each part in its own terminal, from the repository root.
 
 ```bash
@@ -100,3 +105,4 @@ After changing the notebook, refresh the app's data with `python backend/scripts
 | `requirements.txt` | Pinned dependencies |
 | `backend/` | FastAPI app, exported results (`app/data/`), served model (`artifacts/`), export script, tests |
 | `frontend/` | React + TypeScript + Tailwind web app |
+| `docs/images/` | Web app screenshots used in this README |
